@@ -1,0 +1,2365 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ScanNexus - Home</title>
+<link rel="icon" href="project icon.png">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css">
+
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "tertiary-fixed-dim": "#ffb784",
+                "tertiary": "#6c3400",
+                "background": "#f8f9fa",
+                "surface-variant": "#e1e3e4",
+                "tertiary-fixed": "#ffdcc6",
+                "on-tertiary": "#ffffff",
+                "on-surface": "#191c1d",
+                "on-tertiary-fixed-variant": "#713700",
+                "on-tertiary-container": "#ffc7a2",
+                "on-secondary-fixed-variant": "#3e446b",
+                "outline-variant": "#c5c5d4",
+                "primary-fixed": "#dee0ff",
+                "error": "#ba1a1a",
+                "error-container": "#ffdad6",
+                "surface-container-high": "#e7e8e9",
+                "primary": "#24389c",
+                "on-primary": "#ffffff",
+                "on-secondary-fixed": "#12183d",
+                "surface-container-highest": "#e1e3e4",
+                "secondary-container": "#c9cffd",
+                "inverse-on-surface": "#f0f1f2",
+                "surface-bright": "#f8f9fa",
+                "on-secondary-container": "#51577f",
+                "surface-tint": "#4355b9",
+                "on-tertiary-fixed": "#301400",
+                "surface-dim": "#d9dadb",
+                "surface-container-low": "#f3f4f5",
+                "on-background": "#191c1d",
+                "on-secondary": "#ffffff",
+                "on-error-container": "#93000a",
+                "primary-fixed-dim": "#bac3ff",
+                "secondary-fixed": "#dee0ff",
+                "tertiary-container": "#8f4700",
+                "on-primary-fixed-variant": "#293ca0",
+                "surface": "#f8f9fa",
+                "surface-container-lowest": "#ffffff",
+                "surface-container": "#edeeef",
+                "on-primary-container": "#cacfff",
+                "on-error": "#ffffff",
+                "primary-container": "#3f51b5",
+                "inverse-primary": "#bac3ff",
+                "secondary-fixed-dim": "#bec4f2",
+                "secondary": "#565c84",
+                "on-primary-fixed": "#00105c",
+                "outline": "#757684",
+                "inverse-surface": "#2e3132",
+                "on-surface-variant": "#454652"
+              },
+              fontFamily: {
+                "headline": ["Manrope"],
+                "body": ["Inter"],
+                "label": ["Inter"]
+              },
+              borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-surface font-body text-on-surface selection:bg-secondary-container overflow-y-auto">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl transition-all duration-200">
+<div class="flex justify-between items-center px-8 py-4 w-full max-w-screen-2xl mx-auto">
+<div class="flex items-center gap-8">
+<div class="flex flex-col leading-tight">
+  <span class="text-2xl font-black text-orange-500 dark:text-orange-300 tracking-tight font-headline">
+    ScanNexus
+  </span>
+  <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 tracking-wide">
+    User Portal
+  </span>
+</div>
+    <!--
+<a class="text-slate-500 dark:text-slate-400 hover:text-indigo-600 transition-colors" href="#">Catalog</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-indigo-600 transition-colors" href="#">My Books</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-indigo-600 transition-colors" href="#">History</a>
+-->
+</nav>
+<!--for search bar-->
+</div>
+<div class="flex items-center gap-6 flex-1 justify-end">
+<div class="relative w-full max-w-xl mx-auto hidden md:flex items-center gap-2">
+
+  <!-- Search Box -->
+  <div class="relative flex-1">
+    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-orange-500">
+      search
+    </span>
+
+<input id="searchInput"
+  class="w-full 
+  bg-surface-container-highest dark:bg-slate-800 
+  text-black dark:text-white 
+  border border-transparent dark:border-slate-700
+  rounded-lg pl-10 pr-4 py-3 text-sm 
+  focus:ring-2 focus:ring-orange-400 
+  placeholder-orange-400 dark:placeholder-orange-300" placeholder="Search by title, author..."
+/>
+      
+  </div>
+
+  <!-- Filter Button -->
+  <div class="relative">
+    <button onclick="toggleFilterMenu()" 
+  class="h-[48px] px-4 flex items-center rounded-lg 
+  bg-surface-container-highest dark:bg-slate-800 
+  hover:bg-orange-100 dark:hover:bg-slate-700 
+  border border-transparent dark:border-slate-700
+  transition">
+  
+  <span class="material-symbols-outlined text-orange-500 dark:text-orange-400">
+    filter_list
+  </span>
+</button>
+
+    <!-- Filter Dropdown -->
+    <div id="filterDropdown"
+      class="hidden absolute right-0 mt-3 w-64 bg-white dark:bg-slate-900 rounded-xl shadow-lg border dark:border-slate-700 z-50 p-4 space-y-4">
+
+      <!-- Genre -->
+      <div>
+        <label class="text-xs font-semibold text-slate-500">Genre</label>
+        <select id="filterGenre" class="w-full mt-1 p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm">
+          <option value="">All</option>
+          <option>Fiction</option>
+          <option>Science</option>
+          <option>History</option>
+        </select>
+      </div>
+
+      <!-- Availability -->
+      <div>
+        <label class="text-xs font-semibold text-slate-500">Availability</label>
+        <select id="filterStatus" class="w-full mt-1 p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm">
+          <option value="">All</option>
+          <option>Available</option>
+          <option>Issued</option>
+        </select>
+      </div>
+
+      <!-- Year -->
+      <div>
+        <label class="text-xs font-semibold text-slate-500">Year</label>
+        <input id="filterYear" type="number" min="0" placeholder="e.g. 2020"
+          class="w-full mt-1 p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm"/>
+      </div>
+
+      <!-- Apply Button -->
+      <button onclick="applyFilters()"
+        class="w-full bg-orange-500 text-white py-2 rounded-lg font-semibold hover:bg-orange-600">
+        Apply Filters
+      </button>
+
+    </div>
+  </div>
+
+</div>
+<div class="flex items-center gap-4">
+<div class="relative">
+  <!-- Notification Button -->
+  <button onclick="toggleNotificationMenu()" 
+    class="p-2 rounded-full hover:bg-slate-100/50 dark:hover:bg-slate-800/50 transition-colors relative">
+    
+    <span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+    <span class="absolute top-2 right-2 w-2 h-2 bg-orange-500 rounded-full"></span>
+  </button>
+
+  <!-- Dropdown -->
+  <div id="notificationDropdown" 
+    class="hidden absolute right-0 mt-3 w-80 bg-white dark:bg-slate-900 rounded-xl shadow-lg border dark:border-slate-700 z-50">
+
+    <!-- Header -->
+    <div class="px-4 py-3 border-b dark:border-slate-700 font-semibold text-sm">
+      Notifications
+    </div>
+
+    <!-- Notification Item -->
+    <div class="px-4 py-3 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm cursor-pointer">
+      📚 New book added to your library
+      <p class="text-xs text-slate-500 mt-1">2 mins ago</p>
+    </div>
+
+    <div class="px-4 py-3 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm cursor-pointer">
+      🔔 Reminder: Return book tomorrow
+      <p class="text-xs text-slate-500 mt-1">1 hour ago</p>
+    </div>
+
+    <div class="px-4 py-3 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm cursor-pointer">
+      ⭐ Your review got a like
+      <p class="text-xs text-slate-500 mt-1">Yesterday</p>
+    </div>
+
+    <!-- Footer -->
+    <div class="px-4 py-2 text-center border-t dark:border-slate-700">
+      <a href="#" class="text-orange-500 text-sm font-semibold hover:underline">
+        View All
+      </a>
+    </div>
+
+  </div>
+</div>
+<!--
+<button class="p-2 rounded-full hover:bg-slate-100/50 dark:hover:bg-slate-800/50 transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">shopping_basket</span>
+</button>
+-->
+<div class="relative">
+  <!-- Profile Button -->
+  <div onclick="toggleProfileMenu()" 
+    class="h-10 w-10 rounded-full overflow-hidden border-2 border-primary-fixed cursor-pointer active:opacity-80 duration-200">
+    
+    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaSyYO1mnSwN6KeLoqX5lnwz6SZyHxaHLzSVINoQwgsk8KxuB_UlK1-EEwfBN3Thg2KiwPbH8BiKaGfEP0G22ge6BI56nhDHfTN0wbXaus1Sb0cc84NmpSQ5vdgXaCaCfTkvcMS7ArxEJsVFmC5XL4hnCfEVtucJKbPslM6jWIXf4HJ0Fvxs5qnufbRJ1EhnI3vGcMWeVU9PXDoH7VNjQVkFbUXU0m2NsCUsTMn8PZtkXBB2yGX2SJWELRsyopYf61Az67S8ZAn4-6" 
+         class="w-full h-full object-cover"/>
+  </div>
+
+  <!-- Dropdown Menu -->
+  <div id="profileDropdown" 
+    class="hidden absolute right-0 mt-3 w-48 bg-white dark:bg-slate-900 rounded-xl shadow-lg border dark:border-slate-700 z-50">
+
+    <!-- My Profile -->
+    <a href="my_profile.html" 
+      class="flex items-center gap-3 px-4 py-3 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+      
+      <span class="material-symbols-outlined">person</span>
+      <span>My Profile</span>
+    </a>
+
+    <!-- Logout -->
+    <a href="login.html" onclick="confirmLogout()" 
+  class="flex items-center gap-3 px-4 py-3 text-red-600 hover:bg-red-100 dark:hover:bg-red-900/30 rounded-lg font-manrope font-semibold text-sm hover:translate-x-1 transition-transform duration-200">
+  
+  <span class="material-symbols-outlined">logout</span>
+  <span>Logout</span>
+</a>
+
+  </div>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Side Navigation Bar -->
+<aside class="fixed left-0 top-0 h-full w-64 bg-slate-50 dark:bg-slate-950 border-r border-slate-100 dark:border-slate-800 z-40 hidden md:flex flex-col p-4 pt-24">
+<div class="flex flex-col gap-2 flex-1">
+<a onclick="showPage('home')" id="btn-home"
+  class="nav-btn flex items-center gap-3 px-4 py-3 rounded-lg font-manrope font-semibold text-sm transition-all duration-200 hover:translate-x-1 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+  <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">home</span>
+  <span>Home</span>
+</a>
+
+<a onclick="showPage('dashboard')" id="btn-dashboard"
+  class="nav-btn flex items-center gap-3 px-4 py-3 rounded-lg font-semibold text-sm hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+  <span class="material-symbols-outlined">dashboard</span>
+  <span>Dashboard</span>
+</a>
+
+<a onclick="showPage('waiting')" id="btn-waiting"
+  class="nav-btn flex items-center gap-3 px-4 py-3 rounded-lg font-semibold text-sm hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+  <span class="material-symbols-outlined">library_books</span>
+  <span>Waiting list</span>
+</a>
+
+<a onclick="showPage('issued')" id="btn-issued"
+  class="nav-btn flex items-center gap-3 px-4 py-3 rounded-lg font-semibold text-sm hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+  <span class="material-symbols-outlined">book_2</span>
+  <span>Issued books</span>
+</a>
+
+<a onclick="showPage('history')" id="btn-history"
+  class="nav-btn flex items-center gap-3 px-4 py-3 rounded-lg font-semibold text-sm hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+  <span class="material-symbols-outlined">history</span>
+  <span>History</span>
+</a>
+
+<a onclick="showPage('settings')" id="btn-settings"
+  class="nav-btn flex items-center gap-3 px-4 py-3 rounded-lg font-semibold text-sm hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+  <span class="material-symbols-outlined">settings</span>
+  <span>Settings</span>
+</a>
+<!--
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg font-manrope font-semibold text-sm hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">person</span>
+<span>Profile</span>
+</a>
+
+<a class="flex items-center gap-3 px-4 py-3 text-red-600 hover:bg-red-100 dark:hover:bg-red-900/30 rounded-lg font-manrope font-semibold text-sm hover:translate-x-1 transition-transform duration-200" href="#">
+  <span class="material-symbols-outlined">logout</span>
+  <span>Logout</span>
+</a>
+-->
+</div>
+<!--
+<div class="mt-auto p-4 bg-primary-container rounded-xl">
+<h4 class="font-headline font-bold text-on-primary-container text-sm mb-1">Weekly Challenge</h4>
+<p class="text-xs text-on-primary-container/80 mb-3">Read 2 books this week to earn the "Bookworm" badge.</p>
+<button class="w-full py-2 bg-primary text-on-primary rounded-lg text-xs font-bold shadow-lg shadow-primary/20">Rent a Book</button>
+</div>
+-->
+</aside>
+<!-- Main Content Area -->
+<main class="md:ml-64 pt-24 px-8 pb-12 bg-surface min-h-screen">
+  <div id="page-home" class="page">
+<div class="max-w-7xl mx-auto space-y-16">
+<!-- Hero Carousel -->
+<section class="relative w-full h-[480px] rounded-3xl overflow-hidden group" id="hero-carousel">
+<div class="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-900/40 to-transparent z-10"></div>
+<img alt="Featured Book Background" class="absolute inset-0 w-full h-full object-cover" data-alt="atmospheric wide shot of a majestic classical library with tall shelves and warm lighting filtering through windows" id="hero-image" src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQrEFNBKlEyy7LL2GQndCFKpf1JwEYrSiIN6cr_5wC6p_p3pNsWc8zY9RlQ56APIoxUvfoBWk1SsQnZeU0GWG0DNemGHa-_FMMxOErjuQJ3JmtWv4upcBFQ-SE"/>
+<div class="relative z-20 h-full flex flex-col justify-center px-16 max-w-2xl">
+<span class="bg-orange-500/20 backdrop-blur-sm text-orange-500 px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest mb-6 w-fit">Featured Collection</span>
+<h1 class="font-headline text-5xl font-extrabold text-white leading-tight mb-4 text-shadow-editorial" id="hero-title">Harry Potter Box Set - The Complete Collection</h1>
+<p class="text-slate-200 text-lg mb-8 max-w-lg leading-relaxed font-body" id="hero-description">All seven books in a beautifully designed slipcase from Bloomsbury Children's Books. Covers the journey of Harry, Ron, and Hermione at Hogwarts.</p>
+<div class="flex gap-4">
+<button class="bg-gradient-to-r from-orange-500 to-orange-400 text-white px-8 py-4 rounded-xl font-bold flex items-center gap-2 shadow-xl shadow-orange-400/30 transition-transform active:scale-95">
+                            Browse Now
+                            <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Carousel Controls -->
+<button class="absolute left-6 top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-white border border-white/20 hover:bg-white/20 transition-all opacity-0 group-hover:opacity-100" id="hero-prev">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="absolute right-6 top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-white border border-white/20 hover:bg-white/20 transition-all opacity-0 group-hover:opacity-100" id="hero-next">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+<!-- Pagination Dots -->
+<div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-30 flex gap-2" id="hero-dots">
+<div class="w-8 h-1.5 rounded-full bg-orange-500"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-white/40"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-white/40"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-white/40"></div>
+</div>
+</section>
+<!-- Recommendations Section -->
+<section class="space-y-8">
+<div class="flex justify-between items-end">
+<div>
+<h2 class="font-headline text-3xl font-extrabold text-on-surface">Recommendations for you</h2>
+<p class="text-on-surface-variant mt-1">Based on your recent reading history</p>
+</div>
+<a class="text-orange-500 font-bold flex items-center gap-1 hover:underline" href="#">
+                        View All
+                        <span class="material-symbols-outlined text-sm">open_in_new</span>
+</a>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
+<!-- Book Card 1 -->
+<div class="group cursor-pointer">
+<div class="aspect-[2/3] rounded-2xl overflow-hidden mb-4 relative shadow-none transition-all duration-300 group-hover:-translate-y-2 group-hover:shadow-2xl group-hover:shadow-primary/10">
+<img alt="Book Cover 1" class="w-full h-full object-cover" data-alt="close up of a modern book cover with minimalist typography on a textured light blue background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAwqBB-RcwmdH57ltS_FMz1Ic-X2_c5NacUOvtWfLsfRegFGoBPTBjU18QolwZkFEqe1qcIfXpwklp2IXtBgHo38q7UA_0M7NxlCntPcDPSzWCLuDvtu1Rjjvgm1BQ9IGYb65EytovDXG00ZSAcJuOfARqRr3QS6kD_w0IDWSsBkvkUM-AjcajeWGxpbf9Mw8dCT0o-STWaYs0OjTTXxA3Pe9mvQMMVc-mYLN3StyVmtEfzRQ4sGnR1Hhqy83hqULFU98X40DBnCUp"/>
+<div class="absolute top-3 right-3 bg-white/90 backdrop-blur px-2 py-1 rounded-lg flex items-center gap-1">
+<span class="material-symbols-outlined text-amber-500 text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-[10px] font-bold">4.8</span>
+</div>
+</div>
+<h3 class="font-headline font-bold text-on-surface group-hover:text-orange-500 transition-colors">The Digital Horizon</h3>
+<p class="text-sm text-slate-500 mt-1">Marcus Thorne</p>
+</div>
+<!-- Book Card 2 -->
+<div class="group cursor-pointer">
+<div class="aspect-[2/3] rounded-2xl overflow-hidden mb-4 relative shadow-none transition-all duration-300 group-hover:-translate-y-2 group-hover:shadow-2xl group-hover:shadow-primary/10">
+<img alt="Book Cover 2" class="w-full h-full object-cover" data-alt="aesthetic overhead shot of several old books with yellowed pages stacked on a rustic wooden table" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3dCAUjggF9JbTB_L7cREtYY7eWgWzxKH0WqgJytRiDfKhtD2lMo9tbRu4qdxaZhz4KsySUrt7U0NBFNbiiaE8rOv_FPpKai-TXrNhvCxh3mhAsHGRbYHXY11mDs1Sc7MnA3Y6ZxEm7wqDG7zFMvWllPRcKqc7pr-7b_-l58bYUijfEufCPi-uXWCFkNyFVQQKh0P4FB4cMlJjwdlqpa0G3bXBq5iVpPbNARX-S-ozKXqGlWcAq_5NZbXHvwgQB_Ei5o0uptjAPqaa"/>
+<div class="absolute top-3 right-3 bg-white/90 backdrop-blur px-2 py-1 rounded-lg flex items-center gap-1">
+<span class="material-symbols-outlined text-amber-500 text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-[10px] font-bold">4.5</span>
+</div>
+</div>
+<h3 class="font-headline font-bold text-on-surface group-hover:text-orange-500 transition-colors">Forgotten Scripts</h3>
+<p class="text-sm text-slate-500 mt-1">Elena Vane</p>
+</div>
+<!-- Book Card 3 -->
+<div class="group cursor-pointer">
+<div class="aspect-[2/3] rounded-2xl overflow-hidden mb-4 relative shadow-none transition-all duration-300 group-hover:-translate-y-2 group-hover:shadow-2xl group-hover:shadow-primary/10">
+<img alt="Book Cover 3" class="w-full h-full object-cover" data-alt="artistic book cover featuring abstract brushstrokes in shades of indigo and gold" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCj1VHUgaQz5Rh-BF1X-2Dp6oGBU3tY6EtIRaTsWu2Wgljj6WaS9Go66dNzQl57DRSCkxgHKswepUfJfoxyD75pA22NC9bOeudVGtaGwHYGe_GLGUGHWiZWzccDnVrWO88ync_sgPnkPUhQ2TTZmDy1vKNsWMFsPcer-jSm9LWCdFrIBG5--8BCLbj06Hz3JaTYQVSohXXf__EEXhgNG9jqPyzXNXFgBEfYP9oPU403S4HqFE959bW88XkCcFnsz93buPtGT-EAbzi8"/>
+<div class="absolute top-3 right-3 bg-white/90 backdrop-blur px-2 py-1 rounded-lg flex items-center gap-1">
+<span class="material-symbols-outlined text-amber-500 text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-[10px] font-bold">4.9</span>
+</div>
+</div>
+<h3 class="font-headline font-bold text-on-surface group-hover:text-orange-500 transition-colors">Urban Architecture</h3>
+<p class="text-sm text-slate-500 mt-1">Julian Ross</p>
+</div>
+<!-- Book Card 4 -->
+<div class="group cursor-pointer">
+<div class="aspect-[2/3] rounded-2xl overflow-hidden mb-4 relative shadow-none transition-all duration-300 group-hover:-translate-y-2 group-hover:shadow-2xl group-hover:shadow-primary/10">
+<img alt="Book Cover 4" class="w-full h-full object-cover" data-alt="a stack of vibrant hardcover books with clean white spines against a dark gray background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUL1cVlUa2EDbamxxHH-E7DE3f2f2p4mNdpyt6Mwmnf5hryDebAajYp0NZchkOuEKu6hScDmiIDp9e_Tk3ePtvcdHoZVbDunK2O5KndZjTKis4cJIcFK8pSMNL5GewimKzFTMPCrEkwjOkCR5yaHgcXWILqS9WfK0VZYGWNWnsxtp_25iUbYJiV7vwybSLbROt87ryaNdpLHrxdvoWcUfj1fVGaTYsTV5IA1UAT2Hsod1X8t44HiNIJO__m0U35gLv0gfIwV1Bxnz5"/>
+<div class="absolute top-3 right-3 bg-white/90 backdrop-blur px-2 py-1 rounded-lg flex items-center gap-1">
+<span class="material-symbols-outlined text-amber-500 text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-[10px] font-bold">4.7</span>
+</div>
+</div>
+<h3 class="font-headline font-bold text-on-surface group-hover:text-orange-500 transition-colors">The Mind's Eye</h3>
+<p class="text-sm text-slate-500 mt-1">Sarah Chen</p>
+</div>
+<!-- Book Card 5 -->
+<div class="group cursor-pointer">
+<div class="aspect-[2/3] rounded-2xl overflow-hidden mb-4 relative shadow-none transition-all duration-300 group-hover:-translate-y-2 group-hover:shadow-2xl group-hover:shadow-primary/10">
+<img alt="Book Cover 5" class="w-full h-full object-cover" data-alt="close up detail of a leather bound journal with an embossed tree symbol on the front" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7Tqx7CVjnYIhEBTK-K8J3q1Gwzp0w4_SlgPISHO0GF4ThA4NE4mrGy3rgMBonH6L8hU0GqeqPclbB5JHEsg2WEPvBZEpQyAfcXHMH6MWqaCKZobhIUu-9m4oOup-szde-O7y2Aaw_LtExEekIEgKzGqs1UOCKG925muqncCmIA5cfbgG3UWwK2JnLnZJqHMEEEk2ShsxtJUX_0cgZVmk5RLtky62L0prwoAwfCSA4IbKXn0h6s-RH2xDyg3HDNtlaEcup1oFl00kg"/>
+<div class="absolute top-3 right-3 bg-white/90 backdrop-blur px-2 py-1 rounded-lg flex items-center gap-1">
+<span class="material-symbols-outlined text-amber-500 text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-[10px] font-bold">4.6</span>
+</div>
+</div>
+<h3 class="font-headline font-bold text-on-surface group-hover:text-orange-500 transition-colors">Wilderness Journal</h3>
+<p class="text-sm text-slate-500 mt-1">David Brooks</p>
+</div>
+</div>
+</section>
+<!-- 
+ $$$ Top Picks Section 
+<section class="bg-surface-container-low -mx-8 px-8 py-16 space-y-8 rounded-[4rem]">
+<div class="flex justify-between items-end">
+<div>
+<h2 class="font-headline text-3xl font-extrabold text-on-surface">Top picks for you</h2>
+<p class="text-on-surface-variant mt-1">Curated selections from our expert librarians</p>
+</div>
+<div class="flex gap-2">
+<button class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center hover:bg-white transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center hover:bg-white transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="flex gap-8 overflow-x-auto pb-8 hide-scrollbar snap-x">
+$$$$ Featured Horizontal Card
+<div class="flex-none w-[400px] snap-start bg-surface-container-lowest rounded-3xl p-6 flex gap-6 border border-white/50">
+<div class="w-32 h-44 rounded-xl overflow-hidden shadow-lg shadow-indigo-900/10">
+<img alt="Top Pick 1" class="w-full h-full object-cover" data-alt="cover of a book about the history of art with a classic painting fragment as the main visual" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATGVTfJzh2iKA4twqWLnnIBbTtvVTpQVhq12Gwf8bftTNwwAeN-q4PJRr-IrP-kRp-iM_5o1IqGX3lAPTks-_NKv79AnX7QfsThclUsKSOK6XnRSR5ydHKdChgfwKGAo2xaQ_rvuzzKFuYlRIHCO03QPf_lXW8XpLSLLWbJEFuycWt5xxSEQiYvDjn6fdhHKV0f5XrKKKzVkNnQwWk2myT0riDBntMUZcW3jQQFzlXkL-4yjudJllTTfDiROhOxpbMv_bR1K7YKjEo"/>
+</div>
+<div class="flex-1 flex flex-col justify-between py-2">
+<div>
+<span class="text-[10px] font-bold text-orange-500 uppercase tracking-widest">Masterpiece</span>
+<h3 class="font-headline font-bold text-xl mt-1">A Brief History of Art</h3>
+<p class="text-xs text-slate-500 mt-2 line-clamp-2">A comprehensive journey through human creativity over five millennia.</p>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1 text-orange-500">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-xs font-bold">5.0</span>
+</div>
+<button class="text-xs font-bold px-4 py-2 bg-slate-100 rounded-lg hover:bg-orange-500 hover:text-white transition-all">Rent</button>
+</div>
+</div>
+</div>
+$$$$ Repeat Horizontal Card
+<div class="flex-none w-[400px] snap-start bg-surface-container-lowest rounded-3xl p-6 flex gap-6 border border-white/50">
+<div class="w-32 h-44 rounded-xl overflow-hidden shadow-lg shadow-indigo-900/10">
+<img alt="Top Pick 2" class="w-full h-full object-cover" data-alt="minimalist red and white book cover design with a striking geometric pattern" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAz14tZNBYsw2sMKT3B9DxHppjPzt4U4cTdcjdZ68Ja_8DzZ5nKGXWr30df83VBtwNV9TzgkiT6_EzXZLnb-_evQnOnkvUQ-d-cldSDzMM-YOComKWOcl_pv8KyC7raGA7ktBaguXkDoDUtnwJub2_o89SpekOUWeHyZF6XymkEUVveVkUts_pHHg4pu1gXJrb1SyauwxcnDQPcRcKWM3V6VzbkuS2nAIQ6DriS-NZceVaqEBv1JLDUZa4iyywL9tcqOYtyyb1ucV_G"/>
+</div>
+<div class="flex-1 flex flex-col justify-between py-2">
+<div>
+<span class="text-[10px] font-bold text-orange-500 uppercase tracking-widest">New Arrival</span>
+<h3 class="font-headline font-bold text-xl mt-1">The Silent Pulse</h3>
+<p class="text-xs text-slate-500 mt-2 line-clamp-2">Exploring the unsaid rhythms of the modern urban landscape.</p>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1 text-orange-500">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-xs font-bold">4.9</span>
+</div>
+<button class="text-xs font-bold px-4 py-2 bg-slate-100 rounded-lg hover:bg-orange-500 hover:text-white transition-all">Rent</button>
+</div>
+</div>
+</div>
+$$$ Repeat Horizontal Card 
+<div class="flex-none w-[400px] snap-start bg-surface-container-lowest rounded-3xl p-6 flex gap-6 border border-white/50">
+<div class="w-32 h-44 rounded-xl overflow-hidden shadow-lg shadow-indigo-900/10">
+<img alt="Top Pick 3" class="w-full h-full object-cover" data-alt="dramatic photograph of an open book with light glowing from the pages in a dark room" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKB4bsl-u66xWu4Fx2oT7wgyPxMel7hzF4D4smIG1pxgFE260d75B59t2gXjJ5jKFA9GOSp60E2Q0NpEeGBfG67NyF-RP_Ig5GChQz0fcvRNP1d4DiCssKmI1ueh6FQazsudwOAXyh7leq02joWu6mbXNmQjrXrcp7AfemnI1Y5cbtW9AW-vuxPhMJNDC-3YAog7rIYW7zqvuSyM2KLyrI3WnrE0zqBx9BFJ0sWFaHqR5iTwhz76x8GW9jGUdb8ur5TN1miXf2yVXX"/>
+</div>
+<div class="flex-1 flex flex-col justify-between py-2">
+<div>
+<span class="text-[10px] font-bold text-orange-500 uppercase tracking-widest">Bestseller</span>
+<h3 class="font-headline font-bold text-xl mt-1">Echoes of Time</h3>
+<p class="text-xs text-slate-500 mt-2 line-clamp-2">A speculative fiction novel about memory and the nature of reality.</p>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1 text-orange-500">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-xs font-bold">4.7</span>
+</div>
+<button class="text-xs font-bold px-4 py-2 bg-slate-100 rounded-lg hover:bg-orange-500 hover:text-white transition-all">Rent</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+-->
+
+<section class="bg-surface-container-low -mx-8 px-8 py-16 space-y-8 rounded-[4rem]">
+
+<!-- TITLE -->
+<div>
+<h2 class="font-headline text-3xl font-extrabold text-on-surface">Top picks for you</h2>
+<p class="text-on-surface-variant mt-1">Curated selections from our expert librarians</p>
+</div>
+
+<!-- VERTICAL SCROLL -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-h-[650px] overflow-y-auto hide-scrollbar pr-2">
+
+<!-- CARD 1 -->
+<div class="bg-surface-container-lowest rounded-3xl p-6 flex gap-6 border border-white/50">
+<div class="w-32 h-44 rounded-xl overflow-hidden shadow-lg">
+<img src="https://covers.openlibrary.org/b/id/8221256-L.jpg">
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<span class="text-[10px] font-bold text-orange-500 uppercase">Masterpiece</span>
+<h3 class="font-headline font-bold text-xl mt-1">To Kill a Mockingbird</h3>
+<p class="text-xs text-slate-500 mt-2">Harper Lee</p>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-1 text-orange-500">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1;">star</span>
+<span class="text-xs font-bold">4.9</span>
+</div>
+<button class="text-xs font-bold px-4 py-2 bg-slate-100 rounded-lg hover:bg-orange-500 hover:text-white">Rent</button>
+</div>
+</div>
+</div>
+
+<!-- CARD 2 -->
+<div class="bg-surface-container-lowest rounded-3xl p-6 flex gap-6 border border-white/50">
+<div class="w-32 h-44 rounded-xl overflow-hidden shadow-lg">
+<img src="https://covers.openlibrary.org/b/id/10523338-L.jpg">
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<span class="text-[10px] font-bold text-orange-500 uppercase">New Arrival</span>
+<h3 class="font-headline font-bold text-xl mt-1">Atomic Habits</h3>
+<p class="text-xs text-slate-500 mt-2">James Clear</p>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-1 text-orange-500">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1;">star</span>
+<span class="text-xs font-bold">4.8</span>
+</div>
+<button class="text-xs font-bold px-4 py-2 bg-slate-100 rounded-lg hover:bg-orange-500 hover:text-white">Rent</button>
+</div>
+</div>
+</div>
+
+<!-- CARD 3 -->
+<div class="bg-surface-container-lowest rounded-3xl p-6 flex gap-6 border border-white/50">
+<div class="w-32 h-44 rounded-xl overflow-hidden shadow-lg">
+<img src="https://covers.openlibrary.org/b/id/8231856-L.jpg">
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<span class="text-[10px] font-bold text-orange-500 uppercase">Bestseller</span>
+<h3 class="font-headline font-bold text-xl mt-1">The Alchemist</h3>
+<p class="text-xs text-slate-500 mt-2">Paulo Coelho</p>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-1 text-orange-500">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1;">star</span>
+<span class="text-xs font-bold">4.7</span>
+</div>
+<button class="text-xs font-bold px-4 py-2 bg-slate-100 rounded-lg hover:bg-orange-500 hover:text-white">Rent</button>
+</div>
+</div>
+</div>
+
+<!-- MORE BOOKS (Unique) -->
+ <!-- CARD 4 -->
+
+<div class="bg-surface-container-lowest rounded-3xl p-6 flex gap-6 border border-white/50">
+<div class="w-32 h-44 rounded-xl overflow-hidden shadow-lg">
+<img src="https://covers.openlibrary.org/b/id/7222246-L.jpg">
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<h3 class="font-headline font-bold text-xl mt-1">1984</h3>
+<p class="text-xs text-slate-500 mt-2">George Orwell</p>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-1 text-orange-500">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1;">star</span>
+<span class="text-xs font-bold">4.8</span>
+</div>
+<button class="text-xs font-bold px-4 py-2 bg-slate-100 rounded-lg hover:bg-orange-500 hover:text-white">Rent</button>
+</div>
+</div>
+</div>
+
+<!-- CARD 5 -->
+
+<div class="bg-surface-container-lowest rounded-3xl p-6 flex gap-6 border border-white/50">
+<div class="w-32 h-44 rounded-xl overflow-hidden shadow-lg">
+<img src="https://covers.openlibrary.org/b/id/15163992-L.jpg">
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<h3 class="font-headline font-bold text-xl mt-1">Rich Dad Poor Dad</h3>
+<p class="text-xs text-slate-500 mt-2">Robert Kiyosaki</p>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-1 text-orange-500">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1;">star</span>
+<span class="text-xs font-bold">4.6</span>
+</div>
+<button class="text-xs font-bold px-4 py-2 bg-slate-100 rounded-lg hover:bg-orange-500 hover:text-white">Rent</button>
+</div>
+</div>
+</div>
+
+<!-- CARD 6 -->
+
+<div class="bg-surface-container-lowest rounded-3xl p-6 flex gap-6 border border-white/50">
+<div class="w-32 h-44 rounded-xl overflow-hidden shadow-lg">
+<img src="https://covers.openlibrary.org/b/id/15095433-M.jpg">
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<h3 class="font-headline font-bold text-xl mt-1">The Psychology of Money</h3>
+<p class="text-xs text-slate-500 mt-2">Morgan Housel</p>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-1 text-orange-500">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1;">star</span>
+<span class="text-xs font-bold">4.7</span>
+</div>
+<button class="text-xs font-bold px-4 py-2 bg-slate-100 rounded-lg hover:bg-orange-500 hover:text-white">Rent</button>
+</div>
+</div>
+</div>
+
+<!-- CARD 7 -->
+
+<div class="bg-surface-container-lowest rounded-3xl p-6 flex gap-6 border border-white/50">
+<div class="w-32 h-44 rounded-xl overflow-hidden shadow-lg">
+<img src="https://covers.openlibrary.org/b/id/12995698-M.jpg">
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<h3 class="font-headline font-bold text-xl mt-1">Ikigai</h3>
+<p class="text-xs text-slate-500 mt-2">Héctor García</p>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-1 text-orange-500">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1;">star</span>
+<span class="text-xs font-bold">4.6</span>
+</div>
+<button class="text-xs font-bold px-4 py-2 bg-slate-100 rounded-lg hover:bg-orange-500 hover:text-white">Rent</button>
+</div>
+</div>
+</div>
+
+<!-- CARD 8 -->
+
+<div class="bg-surface-container-lowest rounded-3xl p-6 flex gap-6 border border-white/50">
+<div class="w-32 h-44 rounded-xl overflow-hidden shadow-lg">
+<img src="https://covers.openlibrary.org/b/id/15150797-L.jpg">
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<h3 class="font-headline font-bold text-xl mt-1">Deep Work</h3>
+<p class="text-xs text-slate-500 mt-2">Cal Newport</p>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-1 text-orange-500">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1;">star</span>
+<span class="text-xs font-bold">4.5</span>
+</div>
+<button class="text-xs font-bold px-4 py-2 bg-slate-100 rounded-lg hover:bg-orange-500 hover:text-white">Rent</button>
+</div>
+</div>
+</div>
+
+<!-- CARD 9 -->
+
+<div class="bg-surface-container-lowest rounded-3xl p-6 flex gap-6 border border-white/50">
+<div class="w-32 h-44 rounded-xl overflow-hidden shadow-lg">
+<img src="https://covers.openlibrary.org/b/id/1932132-L.jpg">
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<h3 class="font-headline font-bold text-xl mt-1">The Power of Now</h3>
+<p class="text-xs text-slate-500 mt-2">Eckhart Tolle</p>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-1 text-orange-500">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1;">star</span>
+<span class="text-xs font-bold">4.7</span>
+</div>
+<button class="text-xs font-bold px-4 py-2 bg-slate-100 rounded-lg hover:bg-orange-500 hover:text-white">Rent</button>
+</div>
+</div>
+</div>
+
+<!-- CARD 10 -->
+
+<div class="bg-surface-container-lowest rounded-3xl p-6 flex gap-6 border border-white/50">
+<div class="w-32 h-44 rounded-xl overflow-hidden shadow-lg">
+<img src="https://covers.openlibrary.org/b/id/15175095-L.jpg">
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<h3 class="font-headline font-bold text-xl mt-1">Think and Grow Rich</h3>
+<p class="text-xs text-slate-500 mt-2">Napoleon Hill</p>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-1 text-orange-500">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1;">star</span>
+<span class="text-xs font-bold">4.6</span>
+</div>
+<button class="text-xs font-bold px-4 py-2 bg-slate-100 rounded-lg hover:bg-orange-500 hover:text-white">Rent</button>
+</div>
+</div>
+</div>
+
+<!-- CARD 11 -->
+
+<div class="bg-surface-container-lowest rounded-3xl p-6 flex gap-6 border border-white/50">
+<div class="w-32 h-44 rounded-xl overflow-hidden shadow-lg">
+<img src="https://covers.openlibrary.org/b/id/8284312-M.jpg">
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<h3 class="font-headline font-bold text-xl mt-1">Sapiens</h3>
+<p class="text-xs text-slate-500 mt-2">Yuval Noah Harari</p>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-1 text-orange-500">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1;">star</span>
+<span class="text-xs font-bold">4.9</span>
+</div>
+<button class="text-xs font-bold px-4 py-2 bg-slate-100 rounded-lg hover:bg-orange-500 hover:text-white">Rent</button>
+</div>
+</div>
+</div>
+
+<!-- CARD 12 -->
+
+<div class="bg-surface-container-lowest rounded-3xl p-6 flex gap-6 border border-white/50">
+<div class="w-32 h-44 rounded-xl overflow-hidden shadow-lg">
+<img src="https://covers.openlibrary.org/b/id/6395237-L.jpg">
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<h3 class="font-headline font-bold text-xl mt-1">Start With Why</h3>
+<p class="text-xs text-slate-500 mt-2">Simon Sinek</p>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-1 text-orange-500">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1;">star</span>
+<span class="text-xs font-bold">4.6</span>
+</div>
+<button class="text-xs font-bold px-4 py-2 bg-slate-100 rounded-lg hover:bg-orange-500 hover:text-white">Rent</button>
+</div>
+</div>
+</div>
+
+<!-- CARD 12 -->
+
+<div class="bg-surface-container-lowest rounded-3xl p-6 flex gap-6 border border-white/50">
+<div class="w-32 h-44 rounded-xl overflow-hidden shadow-lg">
+<img src="https://covers.openlibrary.org/b/id/14858425-M.jpg">
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<h3 class="font-headline font-bold text-xl mt-1">Zero to One</h3>
+<p class="text-xs text-slate-500 mt-2">Peter Thiel</p>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-1 text-orange-500">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1;">star</span>
+<span class="text-xs font-bold">4.5</span>
+</div>
+<button class="text-xs font-bold px-4 py-2 bg-slate-100 rounded-lg hover:bg-orange-500 hover:text-white">Rent</button>
+</div>
+</div>
+</div>
+
+
+</div>
+</section>
+</div>
+</div>
+
+
+
+<!-- Dashboard -->
+<div id="page-dashboard" class="page hidden">
+  <div class="p-8 max-w-6xl mx-auto w-full space-y-8">
+<!-- Page Heading -->
+<div class="flex flex-col gap-1">
+<h2 class="text-orange-500 dark:text-white text-3xl font-black tracking-tight">Hi, Arjun</h2>
+<p class="text-[#616189] text-base">You have one book due tomorrow. What are we reading today?</p>
+</div>
+<!-- Stats Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="flex flex-col gap-2 rounded-xl p-6 bg-white dark:bg-[#15152a] border border-[#dbdbe6] dark:border-[#2a2a3c] shadow-sm">
+<div class="flex justify-between items-start">
+<p class="text-orange-500 text-sm font-medium">Books Borrowed</p>
+<span class="material-symbols-outlined text-primary">menu_book</span>
+</div>
+<p class="text-[#111118] dark:text-white text-3xl font-bold">2</p>
+<div class="flex items-center gap-1 text-[#078841] text-xs font-semibold">
+<span class="material-symbols-outlined text-xs">trending_up</span>
+<span>Active rental</span>
+</div>
+</div>
+<div class="flex flex-col gap-2 rounded-xl p-6 bg-white dark:bg-[#15152a] border border-[#dbdbe6] dark:border-[#2a2a3c] shadow-sm">
+<div class="flex justify-between items-start">
+<p class="text-orange-500 text-sm font-medium">Due Soon</p>
+<span class="material-symbols-outlined text-amber-500">schedule</span>
+</div>
+<p class="text-[#111118] dark:text-white text-3xl font-bold">1</p>
+<div class="flex items-center gap-1 text-red-600 text-xs font-semibold">
+<span class="material-symbols-outlined text-xs">priority_high</span>
+<span>Due in 24 hours</span>
+</div>
+</div>
+<div class="flex flex-col gap-2 rounded-xl p-6 bg-white dark:bg-[#15152a] border-2 border-red-100 dark:border-red-900/30 shadow-sm">
+<div class="flex justify-between items-start">
+<p class="text-orange-500 text-sm font-medium">Overdue</p>
+<span class="material-symbols-outlined text-red-500">error</span>
+</div>
+<p class="text-[#111118] dark:text-white text-3xl font-bold">0</p>
+<p class="text-[#616189] text-xs font-medium">All clear! No penalties.</p>
+</div>
+</div>
+<!-- Central Visual CTA -->
+<div class="relative overflow-hidden rounded-2xl bg-orange-400 p-12 text-center shadow-xl shadow-primary/20">
+<!-- Abstract Background Pattern -->
+<div class="absolute inset-0 opacity-10" data-alt="Subtle dot pattern overlay" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 24px 24px;"></div>
+<div class="relative z-10 flex flex-col items-center gap-6">
+<div class="bg-white/20 p-6 rounded-full backdrop-blur-md">
+<span class="material-symbols-outlined text-white text-6xl">qr_code_scanner</span>
+</div>
+<div class="max-w-md">
+<h3 class="text-white text-2xl font-bold mb-2">Borrow a Book Instantly</h3>
+<p class="text-white text-sm mb-8">Ready to start a new adventure? Tap below to scan the library QR code located on the back of any book.</p>
+</div>
+<button onclick="startQRScanner()" 
+  class="group flex items-center justify-center gap-3 bg-white text-orange-500 px-10 py-4 rounded-xl font-bold text-lg hover:bg-gray-100 transition-all transform hover:scale-105">
+  
+  <span class="material-symbols-outlined">photo_camera</span>
+  <span>Scan QR Code</span>
+</button>
+<div id="qr-reader" class="hidden mt-6 w-full max-w-md mx-auto"></div>
+
+<p id="qr-result" class="text-center mt-4 text-orange-600 font-semibold"></p>
+</div>
+</div>
+<!-- Quick Action Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<button class="flex items-center gap-4 p-4 bg-white dark:bg-[#15152a] rounded-xl border border-[#dbdbe6] dark:border-[#2a2a3c] hover:border-orange-500 transition-all group text-left">
+<div class="bg-blue-50 dark:bg-blue-900/20 p-3 rounded-lg group-hover:bg-orange-500 transition-colors">
+<span class="material-symbols-outlined text-orange-500 group-hover:text-white">auto_stories</span>
+</div>
+<div>
+<p class="font-bold text-sm">Issued Books</p>
+<p class="text-xs text-black">Manage rentals</p>
+</div>
+</button>
+<button class="flex items-center gap-4 p-4 bg-white dark:bg-[#15152a] rounded-xl border border-[#dbdbe6] dark:border-[#2a2a3c] hover:border-orange-500 transition-all group text-left">
+<div class="bg-purple-50 dark:bg-purple-900/20 p-3 rounded-lg group-hover:bg-orange-500 transition-colors">
+<span class="material-symbols-outlined text-orange-500 group-hover:text-white">explore</span>
+</div>
+<div>
+<p class="font-bold text-sm">Search</p>
+<p class="text-xs text-black">Browse catalog</p>
+</div>
+</button>
+<button class="flex items-center gap-4 p-4 bg-white dark:bg-[#15152a] rounded-xl border border-[#dbdbe6] dark:border-[#2a2a3c] hover:border-orange-500 transition-all group text-left">
+<div class="bg-green-50 dark:bg-green-900/20 p-3 rounded-lg group-hover:bg-orange-500 transition-colors">
+<span class="material-symbols-outlined text-orange-500 group-hover:text-white">notifications_active</span>
+</div>
+<div>
+<p class="font-bold text-sm">Alerts</p>
+<p class="text-xs text-black">Check updates</p>
+</div>
+</button>
+<button class="flex items-center gap-4 p-4 bg-white dark:bg-[#15152a] rounded-xl border border-[#dbdbe6] dark:border-[#2a2a3c] hover:border-orange-500 transition-all group text-left">
+<div class="bg-orange-50 dark:bg-orange-900/20 p-3 rounded-lg group-hover:bg-orange-500 transition-colors">
+<span class="material-symbols-outlined text-orange-500 group-hover:text-white">history</span>
+</div>
+<div>
+<p class="font-bold text-sm">History</p>
+<p class="text-xs text-black">Past readings</p>
+</div>
+</button>
+</div>
+<!-- Recent Activity/Books -->
+
+</div>
+</div>
+
+
+
+<!-- Waiting -->
+<div id="page-waiting" class="page hidden">
+  <div class="p-8 max-w-6xl mx-auto">
+<!-- Header Section -->
+<section class="mb-10">
+<h1 class="text-4xl font-extrabold tracking-tight text-orange-500 mb-2">My Waiting List</h1>
+<p class="text-on-surface-variant font-medium">Track your position for currently unavailable books and adjust your reservation priority.</p>
+</section>
+<!-- Queue Summary (High-Level Card) -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+<div class="bg-surface-container-lowest p-6 rounded-xl flex items-center justify-between border-l-4 border-orange-500 shadow-sm">
+<div>
+<p class="text-sm font-bold text-slate-500 uppercase tracking-wider mb-1">Total Books in Queue</p>
+<h3 class="text-3xl font-black text-orange-500">04</h3>
+</div>
+<div class="p-3 bg-indigo-50 rounded-full">
+<span class="material-symbols-outlined text-orange-500 text-3xl" data-icon="auto_stories">auto_stories</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl flex items-center justify-between border-l-4 border-orange-300 shadow-sm">
+<div>
+<p class="text-sm font-bold text-slate-500 uppercase tracking-wider mb-1">Average Wait Time</p>
+<h3 class="text-3xl font-black text-orange-500">12 Days</h3>
+</div>
+<div class="p-3 bg-slate-50 rounded-full">
+<span class="material-symbols-outlined text-slate-400 text-3xl" data-icon="schedule">schedule</span>
+</div>
+</div>
+</section>
+<!-- Waiting List Items -->
+<section class="space-y-6">
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-xl font-bold text-orange-500">Active Reservations</h2>
+<span class="text-sm font-medium text-orange-500 cursor-pointer hover:underline">Sort by Priority</span>
+</div>
+<!-- Item 1 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl flex gap-6 items-center hover:shadow-md transition-shadow duration-300">
+<img class="w-24 h-36 object-cover rounded-lg shadow-sm flex-shrink-0" data-alt="hardcover book cover with minimalist typography and abstract geometric shapes in shades of deep blue and gold" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAc6jpUkhZHDtI352T-r3aBYZbdBAT7XoLld4BTvqt3ru5M8BOXZ_hHPJ98NO5qg-VrJSWC4PwzCK9GiC1TkAWRpqhfMIj2A1WdrJH3yrMt3tlx527cC3tvMzJzA5BrYr8VhkMxluHYCXXz104JfpwWSxn05SEwECQFPu9TOG_1xAxafKYDXqH9TkgjKgxLGp7_LGqKzI1btaxHk0Gv9yHsehf4sbAZ_lpJalDS1MnZ_XqMglvi78tFLhHiDpkdv3oTMH-qyAETjy74"/>
+<div class="flex-1 min-w-0">
+<div class="flex items-start justify-between mb-2">
+<div>
+<h3 class="text-lg font-bold text-on-surface truncate">The Art of Archiving</h3>
+<p class="text-sm text-on-surface-variant">by Elena Sterling • 2023</p>
+</div>
+<span class="px-3 py-1 bg-orange-100 text-orange-600 text-xs font-bold rounded-full">3rd in line</span>
+</div>
+<!-- Progress Indicator -->
+<div class="mt-4 mb-4">
+<div class="flex justify-between text-[10px] font-bold text-slate-400 uppercase tracking-tighter mb-1">
+<span>Queue Position</span>
+<span>Estimated Availability</span>
+</div>
+<div class="relative h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="absolute left-0 top-0 h-full bg-orange-600 rounded-full" style="width: 70%"></div>
+</div>
+<div class="flex justify-between mt-1">
+<span class="text-xs font-semibold text-orange-700">Almost there</span>
+<span class="text-xs font-semibold text-on-surface">Oct 15, 2024</span>
+</div>
+</div>
+<div class="flex gap-4">
+<button class="bg-orange-500 text-white px-4 py-1.5 rounded-lg text-xs font-bold shadow-sm hover:bg-orange-600 transition-colors">
+    View Details
+</button>
+<button class="text-error font-bold text-xs hover:bg-error-container/20 px-4 py-1.5 rounded-lg transition-colors">
+                                Cancel Request
+                            </button>
+</div>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl flex gap-6 items-center hover:shadow-md transition-shadow duration-300">
+<img class="w-24 h-36 object-cover rounded-lg shadow-sm flex-shrink-0" data-alt="modern tech book cover showing a network of white lines on a charcoal background, high contrast editorial style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuANsqhEypCOotwoKPWBSy1Mnhc4R0jdWTIl8LCfNHUgPDYPp-b7soj7FP-m7XqJp3CC9-35SKV1BI68DpztLJkjMFWeco0iEcvvJY6QjaPoTbHQsPn0Bj7fWOPbQDI2-WzmYtm6-yBuiYc3JwoJ3kCrYl-_uz8h-qFlDKNWwVtU1_zybv7U_Z4q-JpvT0CxUJhNbNGD9Hw6im1I5l_K5-HgOxhBUGVyb5-S0e48hhsWIpJZLSJEpiagh7toiXXH5cl2pr5UkpchtDpy"/>
+<div class="flex-1 min-w-0">
+<div class="flex items-start justify-between mb-2">
+<div>
+<h3 class="text-lg font-bold text-on-surface truncate">Quantum Systems Design</h3>
+<p class="text-sm text-on-surface-variant">by Dr. Julian Vance • 2024</p>
+</div>
+<span class="px-3 py-1 bg-orange-100 text-orange-600 text-xs font-bold rounded-full">12th in line</span>
+</div>
+<div class="mt-4 mb-4">
+<div class="flex justify-between text-[10px] font-bold text-slate-400 uppercase tracking-tighter mb-1">
+<span>Queue Position</span>
+<span>Estimated Availability</span>
+</div>
+<div class="relative h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="absolute left-0 top-0 h-full bg-orange-300 rounded-full" style="width: 25%"></div>
+</div>
+<div class="flex justify-between mt-1">
+<span class="text-xs font-semibold text-slate-500">Long wait expected</span>
+<span class="text-xs font-semibold text-on-surface">Nov 02, 2024</span>
+</div>
+</div>
+<div class="flex gap-4">
+<button class="bg-orange-500 text-white px-4 py-1.5 rounded-lg text-xs font-bold shadow-sm hover:bg-orange-600 transition-colors">
+    View Details
+</button>
+<button class="text-error font-bold text-xs hover:bg-error-container/20 px-4 py-1.5 rounded-lg transition-colors">
+                                Cancel Request
+                            </button>
+</div>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl flex gap-6 items-center hover:shadow-md transition-shadow duration-300">
+<img class="w-24 h-36 object-cover rounded-lg shadow-sm flex-shrink-0" data-alt="literary novel book cover featuring a soft watercolor wash of lavender and indigo with elegant serif typography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCj1XPFXVn5d8MiezJ8-QTVdnhc4aG-3vxnfoTTpaHKlTlsbIvHNYix5a3AfK4wPjJA6FdufzQK3c0BKQqPdWlSQ1AwdbUmVZVVTlaTZg01jHgQbyR85V3YOlacvOc3hJ-iDoUiLlou5jIveM39sRhB8ynroQxGgl5b1RJWANlu5rhiS4t4wKkEritRDEQqYiLAPnPu-cSYT0lL4YLL4JrATG7ncx8EJk5duUeGn5sryFeN-Z93ppDzXX1oJYxiyH0WniltipMsT1M5"/>
+<div class="flex-1 min-w-0">
+<div class="flex items-start justify-between mb-2">
+<div>
+<h3 class="text-lg font-bold text-on-surface truncate">Digital Epistemology</h3>
+<p class="text-sm text-on-surface-variant">by Sarah Jenkins • 2022</p>
+</div>
+<span class="px-3 py-1 bg-orange-100 text-orange-600 text-xs font-bold rounded-full">Next in Line</span>
+</div>
+<div class="mt-4 mb-4">
+<div class="flex justify-between text-[10px] font-bold text-slate-400 uppercase tracking-tighter mb-1">
+<span>Queue Position</span>
+<span>Estimated Availability</span>
+</div>
+<div class="relative h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="absolute left-0 top-0 h-full bg-orange-900 rounded-full" style="width: 95%"></div>
+</div>
+<div class="flex justify-between mt-1">
+<span class="text-xs font-semibold text-tertiary">Ready soon</span>
+<span class="text-xs font-semibold text-on-surface">Oct 04, 2024</span>
+</div>
+</div>
+<div class="flex gap-4">
+<button class="bg-orange-500 text-white px-4 py-1.5 rounded-lg text-xs font-bold shadow-sm hover:bg-orange-600 transition-colors">
+    View Details
+</button>
+<button class="text-error font-bold text-xs hover:bg-error-container/20 px-4 py-1.5 rounded-lg transition-colors">
+                                Cancel Request
+                            </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom Note -->
+<footer class="mt-12 p-6 bg-indigo-50/50 rounded-xl border border-indigo-100/50 flex items-start gap-4">
+<span class="material-symbols-outlined text-orange-600" data-icon="info">info</span>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+                    Availability dates are estimates based on standard 14-day borrowing periods. You will receive a notification and an email once a book is ready for pickup at the main circulation desk. You have <span class="font-bold text-orange-900">48 hours</span> to collect the item once notified.
+                </p>
+</footer>
+</div>
+</div>
+
+
+
+<!-- Issued -->
+<div id="page-issued" class="page hidden">
+  <div class="p-8 max-w-6xl mx-auto">
+<!-- Header Section -->
+<section class="mb-10">
+<h1 class="text-4xl font-extrabold tracking-tight text-orange-500 mb-2">My Issued Books</h1>
+<p class="text-on-surface-variant font-medium">Track your issued books, due dates, and manage timely returns.</p>
+</section>
+  <!-- Summary Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-[0_20px_40px_rgba(25,28,29,0.06)] border border-slate-50 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-5 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-8xl">menu_book</span>
+</div>
+<p class="text-sm font-semibold text-orange-500 mb-1 uppercase tracking-wider">Total Issued</p>
+<h3 class="text-4xl font-black text-black">03</h3>
+<div class="mt-4 flex items-center gap-2 text-xs font-medium text-indigo-600">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span>Within your limit of 5</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-[0_20px_40px_rgba(25,28,29,0.06)] border border-slate-50 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-5 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-8xl">alarm</span>
+</div>
+<p class="text-sm font-semibold text-orange-500 mb-1 uppercase tracking-wider">Due Soon</p>
+<h3 class="text-4xl font-black text-black">01</h3>
+<div class="mt-4 flex items-center gap-2 text-xs font-medium text-red-500">
+<span class="material-symbols-outlined text-sm">warning</span>
+<span>Due within 48 hours</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-[0_20px_40px_rgba(25,28,29,0.06)] border border-slate-50 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-5 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-8xl">error</span>
+</div>
+<p class="text-sm font-semibold text-orange-500 mb-1 uppercase tracking-wider">Overdue</p>
+<h3 class="text-4xl font-black text-slate-300">0</h3>
+<div class="mt-4 flex items-center gap-2 text-xs font-medium text-green-600">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+<span>Excellent record</span>
+</div>
+</div>
+</div>
+<!-- Section Header -->
+<div class="flex justify-between items-end mb-8">
+<div>
+<h3 class="text-xl font-bold text-on-surface">Currently Borrowed</h3>
+<p class="text-slate-500 text-sm mt-1">Manage your active book loans and renewals.</p>
+</div>
+  
+
+<div class="flex justify-between items-center mb-6">
+
+  <button onclick="sortByPriority()" 
+    class="text-orange-500 text-sm font-semibold hover:underline">
+    Sort by due
+  </button>
+</div>
+
+</div>
+<!-- Book Grid -->
+<div id="booksContainer" class="flex flex-col gap-6">
+<!-- Book Card 1 -->
+ <div class="card bg-surface-container-lowest p-5 rounded-xl flex gap-6 items-center"
+     data-title="Atomic Habits"
+     data-author="James Clear"
+     data-date="2026-03-25">
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_20px_40px_rgba(25,28,29,0.06)] overflow-visible flex group border border-transparent hover:border-indigo-100 transition-all duration-300">
+<div class="w-1/3 -ml-4 -my-4 relative z-10 p-2">
+<div class="h-full w-full rounded-lg shadow-xl overflow-hidden transform group-hover:-rotate-2 group-hover:scale-105 transition-transform duration-300">
+<img alt="The Great Gatsby Cover" class="w-full h-full object-cover" data-alt="vintage book cover of the great gatsby, elegant typography, art deco pattern in gold and deep blue, cinematic lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuChpoVpFUzBQG8aAt3xXlQVcQgd0Xh1WNKAplzYYN9YCMrI3d70pne7kczfAwWYTLIBHnkIzi04ptJcby9TbsMJ4_aoWh0eiDYE12kzTLDE972e_aM9QmmW6NAHVSMNxAxbTl2DBKqI1nWLsCmroBSX2SDMjCKix_B0Qsx0Dhuu569DYfxH93o0cwvLEytzq3AIDpXA9imhpBd7I5_G12pLcF-agLN6EkjPWrIVBb2uAp213HROoW8gRF90AlGR0TYktJ8c9D32eRbp"/>
+</div>
+</div>
+<div class="w-2/3 p-6 pl-8 flex flex-col justify-between">
+<div>
+  
+<div class="flex justify-between items-start mb-2">
+<span class="px-3 py-1 bg-orange-100 text-orange-700 text-[10px] font-black uppercase tracking-widest rounded-full">10 Days Left</span>
+<div class="relative menu-container">
+  <button onclick="toggleMenu(this)" 
+    class="p-1 rounded-full hover:bg-slate-100">
+    <span class="material-symbols-outlined text-slate-500">more_vert</span>
+  </button>
+
+  <!-- Dropdown -->
+  <div class="dropdown-menu hidden absolute right-0 mt-2 w-40 bg-white rounded-lg shadow-lg border z-50">
+    <button class="w-full text-left px-4 py-2 text-sm hover:bg-slate-100">View Details</button>
+    <button class="w-full text-left px-4 py-2 text-sm hover:bg-slate-100">Renew</button>
+    <button class="w-full text-left px-4 py-2 text-sm text-red-500 hover:bg-red-50">Return Book</button>
+  </div>
+</div>
+</div>
+<h4 class="font-manrope font-bold text-lg text-on-surface leading-tight mb-1">The Great Gatsby</h4>
+<p class="text-slate-500 text-sm font-medium">F. Scott Fitzgerald</p>
+<div class="mt-6 space-y-2">
+<div class="flex justify-between text-xs">
+<span class="text-slate-400">Borrowed</span>
+<span class="text-on-surface font-semibold">Oct 12, 2023</span>
+</div>
+<div class="flex justify-between text-xs">
+<span class="text-slate-400">Due Date</span>
+<span class="text-on-surface font-semibold">Oct 26, 2023</span>
+</div>
+</div>
+</div>
+<div class="flex gap-3 mt-3">
+  <button onclick="handleAction(this, 'renew')" 
+    class="action-btn px-4 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-black hover:bg-orange-500 hover:text-white transition">
+    Renew
+  </button>
+
+  <button onclick="handleAction(this, 'report')" 
+    class="action-btn px-4 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-black hover:bg-orange-500 hover:text-white transition">
+    Report
+  </button>
+
+  <a href="#" onclick="exportReceipt(this); return false;"
+   class="text-orange-500 text-xs font-bold hover:underline">
+   Export Receipt
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Book Card 2 -->
+ 
+<div class="card bg-surface-container-lowest p-5 rounded-xl flex gap-6 items-center"
+     data-title="Atomic Habits"
+     data-author="James Clear"
+     data-date="2026-03-25">
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_20px_40px_rgba(25,28,29,0.06)] overflow-visible flex group border border-transparent hover:border-amber-100 transition-all duration-300">
+<div class="w-1/3 -ml-4 -my-4 relative z-10 p-2">
+<div class="h-full w-full rounded-lg shadow-xl overflow-hidden transform group-hover:-rotate-2 group-hover:scale-105 transition-transform duration-300">
+<img alt="Artificial Intelligence: A Modern Approach Cover" class="w-full h-full object-cover" data-alt="modern textbook cover of artificial intelligence, neural network visualizations in glowing neon blue, high-tech aesthetic, professional photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZFJxOZRT3NROGgzVV__A64SqKJv1Cy9cJM4vU-1eqbNcYFNMazNdL3wczkxsbXjflb4ucAjCmMLNDfbm_Ml55rfJ8D41j6u43ehpgTet6-x11izvbg3_j65_uulJQnRSqWIb4lgIc8VVK--dtbqNv89Q_QEYZCPt5_cbs_bxd7Qta5BJPPluzLyDj98dC844ygm8mk0JBWuiyocJuVFXfy1uoRwLcHfYuuB7t-QWP5O8XiYI1x_hQ1KG5DGDC7UgCBuymGQmG_J-x"/>
+</div>
+</div>
+<div class="w-2/3 p-6 pl-8 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-2">
+<span class="px-3 py-1 bg-amber-100 text-amber-700 text-[10px] font-black uppercase tracking-widest rounded-full">Due Tomorrow</span>
+<div class="relative menu-container">
+  <button onclick="toggleMenu(this)" 
+    class="p-1 rounded-full hover:bg-slate-100">
+    <span class="material-symbols-outlined text-slate-500">more_vert</span>
+  </button>
+
+  <!-- Dropdown -->
+  <div class="dropdown-menu hidden absolute right-0 mt-2 w-40 bg-white rounded-lg shadow-lg border z-50">
+    <button class="w-full text-left px-4 py-2 text-sm hover:bg-slate-100">View Details</button>
+    <button class="w-full text-left px-4 py-2 text-sm hover:bg-slate-100">Renew</button>
+    <button class="w-full text-left px-4 py-2 text-sm text-red-500 hover:bg-red-50">Return Book</button>
+  </div>
+</div>
+
+</div>
+<h4 class="font-manrope font-bold text-lg text-on-surface leading-tight mb-1">Modern AI</h4>
+<p class="text-slate-500 text-sm font-medium">Stuart Russell</p>
+<div class="mt-6 space-y-2">
+<div class="flex justify-between text-xs">
+<span class="text-slate-400">Borrowed</span>
+<span class="text-on-surface font-semibold">Oct 02, 2023</span>
+</div>
+<div class="flex justify-between text-xs">
+<span class="text-slate-400">Due Date</span>
+<span class="text-on-surface font-semibold">Oct 17, 2023</span>
+</div>
+</div>
+</div>
+<div class="flex gap-3 mt-3">
+  <button onclick="handleAction(this, 'renew')" 
+    class="action-btn px-4 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-black hover:bg-orange-500 hover:text-white transition">
+    Renew
+  </button>
+
+  <button onclick="handleAction(this, 'report')" 
+    class="action-btn px-4 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-black hover:bg-orange-500 hover:text-white transition">
+    Report
+  </button>
+  <a href="#" onclick="exportReceipt(this); return false;"
+   class="text-orange-500 text-xs font-bold hover:underline">
+   Export Receipt
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Book Card 3 -->
+<div class="card bg-surface-container-lowest p-5 rounded-xl flex gap-6 items-center"
+     data-title="Atomic Habits"
+     data-author="James Clear"
+     data-date="2026-03-25"
+      data-due="2026-04-05">
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_20px_40px_rgba(25,28,29,0.06)] overflow-visible flex group border border-transparent hover:border-indigo-100 transition-all duration-300">
+<div class="w-1/3 -ml-4 -my-4 relative z-10 p-2">
+<div class="h-full w-full rounded-lg shadow-xl overflow-hidden transform group-hover:-rotate-2 group-hover:scale-105 transition-transform duration-300">
+<img alt="Design Systems Handbook Cover" class="w-full h-full object-cover" data-alt="abstract architectural design book cover, minimalist geometric shapes in muted indigo and beige, high-end editorial feel, soft shadow" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB24vkKevA86y7SG1jvaWp4N826DxHqCYPz5FIZqiOe03nIIJvf7IHVKSGjpyp7B1gpR0YXVPk4dJDhDwXdcC41kAA1MeUDPB6gIdFu6OELGcZ2NWvixC9FYenjt2fg3Fm-TZgyOwpa9MzADhgknIfFsYkV68aPohwhIyUZgufKBycfGqyDI376br-MdQeVd1BAKb2uWpZmyXNRaHn8wlh3syRepsLZjDPcJiKLb4yT48LKsNM7rKYdU8ivFxiO1VFxRvQtLip-LdWk"/>
+</div>
+</div>
+<div class="w-2/3 p-6 pl-8 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-2">
+<span class="days-left px-3 py-1 bg-orange-100 text-orange-700 text-[10px] font-black uppercase tracking-widest rounded-full">
+  14 Days Left
+</span>
+<div class="relative menu-container">
+  <button onclick="toggleMenu(this)" 
+    class="p-1 rounded-full hover:bg-slate-100">
+    <span class="material-symbols-outlined text-slate-500">more_vert</span>
+  </button>
+
+  <!-- Dropdown -->
+  <div class="dropdown-menu hidden absolute right-0 mt-2 w-40 bg-white rounded-lg shadow-lg border z-50">
+    <button class="w-full text-left px-4 py-2 text-sm hover:bg-slate-100">View Details</button>
+    <button class="w-full text-left px-4 py-2 text-sm hover:bg-slate-100">Renew</button>
+    <button class="w-full text-left px-4 py-2 text-sm text-red-500 hover:bg-red-50">Return Book</button>
+  </div>
+</div>
+</div>
+<h4 class="font-manrope font-bold text-lg text-on-surface leading-tight mb-1">Design Systems</h4>
+<p class="text-slate-500 text-sm font-medium">Marco Suarez</p>
+<div class="mt-6 space-y-2">
+<div class="flex justify-between text-xs">
+<span class="text-slate-400">Borrowed</span>
+<span class="text-on-surface font-semibold">Oct 16, 2023</span>
+</div>
+<div class="flex justify-between text-xs">
+  <span class="text-slate-400">Due Date</span>
+  <span class="due-date text-on-surface font-semibold">Oct 30, 2023</span>
+</div>
+</div>
+</div>
+<div class="flex gap-3 mt-3">
+<button onclick="renewBook(this)" 
+  class="renew-btn px-4 py-1.5 rounded-lg text-xs font-bold bg-slate-100">
+  Renew
+</button>
+
+  <button onclick="handleAction(this, 'report')" 
+    class="action-btn px-4 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-black hover:bg-orange-500 hover:text-white transition">
+    Report
+  </button>
+  <a href="#" onclick="exportReceipt(this); return false;"
+   class="text-orange-500 text-xs font-bold hover:underline">
+   Export Receipt
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination/Footer Context -->
+<div class="mt-12 pt-8 border-t border-slate-100 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-sm text-slate-500">Showing 3 of 3 issued items.</p>
+<div class="flex gap-4 items-center">
+
+<div class="h-4 w-[1px] bg-slate-200"></div>
+
+ 
+<button onclick="showPolicy()" 
+  class="text-orange-600 text-sm font-bold flex items-center gap-1 hover:underline">
+
+  <span class="material-symbols-outlined text-sm">help</span>
+  Borrowing Policy
+</button>
+                
+</div>
+</div>
+</div>
+<div id="policyBox" 
+  class="hidden mt-6 p-5 bg-orange-50 border border-orange-200 rounded-xl text-sm text-slate-700 space-y-2">
+
+  <h3 class="font-bold text-orange-600 flex items-center gap-2">
+    <span class="material-symbols-outlined">menu_book</span>
+    Borrowing Policy
+  </h3>
+
+  <p>• Maximum of <b>5 books</b> can be issued at a time.</p>
+  <p>• Borrowing period is <b>14 days</b>.</p>
+  <p>• Renewal allowed for <b>7 days</b>.</p>
+  <p>• Late returns may incur penalties.</p>
+  <p>• Reserved books must be collected within <b>48 hours</b>.</p>
+</div>
+</div>
+
+
+
+
+<!-- History -->
+<div id="page-history" class="page hidden">
+  <div class="p-8 lg:p-12 max-w-7xl mx-auto">
+<!-- Header Section -->
+<div class="mb-12">
+<h2 class="text-4xl font-extrabold text-on-surface tracking-tight mb-2">Borrowing History</h2>
+<p class="text-on-surface-variant text-lg">Review your past book loans and return activities.</p>
+</div>
+<!-- Stats Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-[0_20px_40px_rgba(25,28,29,0.03)] flex flex-col items-start gap-4 border border-outline-variant/10">
+<div class="w-12 h-12 rounded-full bg-indigo-50 flex items-center justify-center text-indigo-600">
+<span class="material-symbols-outlined" data-icon="book">book</span>
+</div>
+<div>
+<p class="text-on-surface-variant text-sm font-medium mb-1">Total Books Read</p>
+<p class="text-3xl font-black text-on-surface">142</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-[0_20px_40px_rgba(25,28,29,0.03)] flex flex-col items-start gap-4 border border-outline-variant/10">
+<div class="w-12 h-12 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed-variant">
+<span class="material-symbols-outlined" data-icon="category">category</span>
+</div>
+<div>
+<p class="text-on-surface-variant text-sm font-medium mb-1">Most Borrowed Genre</p>
+<p class="text-3xl font-black text-on-surface">Philosophy</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-[0_20px_40px_rgba(25,28,29,0.03)] flex flex-col items-start gap-4 border border-outline-variant/10">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+</div>
+<div>
+<p class="text-on-surface-variant text-sm font-medium mb-1">Member Since</p>
+<p class="text-3xl font-black text-on-surface">Sep 2021</p>
+</div>
+</div>
+</div>
+<!-- History List Table -->
+<div class="bg-surface-container-low rounded-xl overflow-hidden">
+<div class="p-6 bg-surface-container flex justify-between items-center">
+<h3 class="font-headline font-bold text-lg text-on-surface">Activity Log</h3>
+<div class="flex gap-2">
+<button class="bg-surface-container-lowest px-4 py-2 rounded-full text-xs font-bold text-slate-600 hover:bg-white transition-colors">Export PDF</button>
+<button class="bg-surface-container-lowest px-4 py-2 rounded-full text-xs font-bold text-slate-600 hover:bg-white transition-colors">Filter</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="text-xs font-bold text-on-surface-variant uppercase tracking-widest border-b border-outline-variant/10">
+<th class="px-8 py-5">Book Details</th>
+<th class="px-8 py-5">Borrow Date</th>
+<th class="px-8 py-5">Return Date</th>
+<th class="px-8 py-5 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<!-- Entry 1 -->
+<tr class="hover:bg-surface-container-high transition-colors group">
+<td class="px-8 py-6">
+<div class="flex items-center gap-6">
+<div class="w-16 h-24 rounded-lg overflow-hidden shadow-md flex-shrink-0">
+<img alt="The Art of Mind Book Cover" class="w-full h-full object-cover" data-alt="front cover of a minimalist book titled 'The Art of Mind' with abstract geometric patterns in indigo and cream" src="https://m.media-amazon.com/images/I/61HjNK0PzvL._AC_UF1000,1000_QL80_.jpg"/>
+</div>
+<div>
+<p class="font-headline font-bold text-on-surface mb-1">The Art of Mind</p>
+<p class="text-sm text-on-surface-variant">Marcus Aurelius</p>
+<p class="text-[10px] mt-2 inline-block px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 font-bold uppercase tracking-tighter">Philosophy</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-6">
+<p class="text-sm font-medium text-on-surface">Oct 12, 2023</p>
+<p class="text-xs text-on-surface-variant mt-1">10:45 AM</p>
+</td>
+<td class="px-8 py-6">
+<p class="text-sm font-medium text-on-surface">Oct 26, 2023</p>
+<p class="text-xs text-indigo-600 font-bold mt-1">Returned on time</p>
+</td>
+<td class="px-8 py-6 text-right">
+<button class="inline-flex items-center gap-2 bg-primary text-white px-5 py-2.5 rounded-lg text-sm font-bold shadow-md hover:shadow-lg transition-all active:scale-95">
+<span class="material-symbols-outlined text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+                                        Rate &amp; Review
+                                    </button>
+</td>
+</tr>
+<!-- Entry 2 -->
+<tr class="hover:bg-surface-container-high transition-colors group">
+<td class="px-8 py-6">
+<div class="flex items-center gap-6">
+<div class="w-16 h-24 rounded-lg overflow-hidden shadow-md flex-shrink-0">
+<img alt="Shadow Archives Book Cover" class="w-full h-full object-cover" data-alt="dramatic book cover with dark blues and a single glowing lantern light, titled 'Shadow Archives'" src="https://www.strandbooks.com/media/catalog/product/cache/1ae42159ca5f6ba3390510e36f80c6ae/E/A/EAN-9780231193313_1.jpg"/>
+</div>
+<div>
+<p class="font-headline font-bold text-on-surface mb-1">Shadow Archives</p>
+<p class="text-sm text-on-surface-variant">Elena Vance</p>
+<p class="text-[10px] mt-2 inline-block px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-bold uppercase tracking-tighter">Mystery</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-6">
+<p class="text-sm font-medium text-on-surface">Sep 05, 2023</p>
+<p class="text-xs text-on-surface-variant mt-1">02:15 PM</p>
+</td>
+<td class="px-8 py-6">
+<p class="text-sm font-medium text-on-surface">Sep 19, 2023</p>
+<p class="text-xs text-error font-bold mt-1">Late Return (2 days)</p>
+</td>
+<td class="px-8 py-6 text-right">
+<button class="inline-flex items-center gap-2 bg-surface-container-highest text-on-surface-variant px-5 py-2.5 rounded-lg text-sm font-bold transition-all border border-outline-variant/20">
+<span class="material-symbols-outlined text-sm" data-icon="edit">edit</span>
+                                        Edit Review
+                                    </button>
+</td>
+</tr>
+<!-- Entry 3 -->
+<tr class="hover:bg-surface-container-high transition-colors group">
+<td class="px-8 py-6">
+<div class="flex items-center gap-6">
+<div class="w-16 h-24 rounded-lg overflow-hidden shadow-md flex-shrink-0">
+<img alt="Digital Origins Book Cover" class="w-full h-full object-cover" data-alt="vintage aesthetic book cover with classical typography and botanical illustrations of deep purple indigo flowers" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9vhHsoY6P3BbihVszV_2ZkR6Ey0mrFTG5hQ&s"/>
+</div>
+<div>
+<p class="font-headline font-bold text-on-surface mb-1">Digital Origins</p>
+<p class="text-sm text-on-surface-variant">Dr. Alan Turing</p>
+<p class="text-[10px] mt-2 inline-block px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 font-bold uppercase tracking-tighter">Technology</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-6">
+<p class="text-sm font-medium text-on-surface">Aug 20, 2023</p>
+<p class="text-xs text-on-surface-variant mt-1">09:00 AM</p>
+</td>
+<td class="px-8 py-6">
+<p class="text-sm font-medium text-on-surface">Sep 01, 2023</p>
+<p class="text-xs text-indigo-600 font-bold mt-1">Returned on time</p>
+</td>
+<td class="px-8 py-6 text-right">
+<button class="inline-flex items-center gap-2 bg-primary text-white px-5 py-2.5 rounded-lg text-sm font-bold shadow-md hover:shadow-lg transition-all active:scale-95">
+<span class="material-symbols-outlined text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+                                        Rate &amp; Review
+                                    </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="p-8 flex justify-between items-center bg-surface-container/30 border-t border-outline-variant/10">
+<p class="text-xs text-on-surface-variant font-medium">Showing 1 to 3 of 142 entries</p>
+<div class="flex gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-lg bg-surface-container text-on-surface-variant hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg bg-primary text-white font-bold text-sm">1</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg bg-surface-container text-on-surface hover:bg-surface-variant transition-colors font-bold text-sm">2</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg bg-surface-container text-on-surface hover:bg-surface-variant transition-colors font-bold text-sm">3</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg bg-surface-container text-on-surface-variant hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+
+
+
+<!-- Settings -->
+<div id="page-settings" class="page hidden">
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<!-- 1. Accessibility -->
+<section class="bg-surface-container rounded-xl p-8 border border-surface-container-highest">
+<h2 class="text-xl font-bold mb-8 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">accessibility_new</span>
+                    Accessibility
+                </h2>
+<div class="space-y-6">
+<div class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-lg">
+<div class="flex flex-col">
+<span class="font-semibold">High Contrast Mode</span>
+<span class="text-xs text-on-surface-variant">Enhance visibility with stronger contrast</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-lg">
+<div class="flex flex-col">
+<span class="font-semibold">Screen Reader Support</span>
+<span class="text-xs text-on-surface-variant">Optimized markup for assistive tech</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-lg">
+<span class="font-semibold">Font Size Adjustment</span>
+<div class="flex bg-surface-container p-1 rounded-full">
+<button class="px-4 py-1.5 rounded-full text-xs font-bold bg-white text-primary shadow-sm">Small</button>
+<button class="px-4 py-1.5 rounded-full text-xs font-bold text-on-surface-variant">Medium</button>
+<button class="px-4 py-1.5 rounded-full text-xs font-bold text-on-surface-variant">Large</button>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. Data & Privacy -->
+<section class="bg-surface-container rounded-xl p-8 border border-surface-container-highest">
+<h2 class="text-xl font-bold mb-8 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">privacy_tip</span>
+                    Data &amp; Privacy
+                </h2>
+<div class="space-y-4">
+<button class="w-full flex items-center justify-between p-4 bg-surface-container-lowest rounded-lg hover:bg-white transition-colors border border-transparent hover:border-primary/20">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">download</span>
+<span class="font-semibold text-sm text-left">Download my Personal Data</span>
+</div>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+<button class="w-full flex items-center justify-between p-4 bg-surface-container-lowest rounded-lg hover:bg-white transition-colors border border-transparent hover:border-primary/20 text-error">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined">history_toggle_off</span>
+<span class="font-semibold text-sm text-left">Clear Browsing History</span>
+</div>
+<span class="material-symbols-outlined text-sm">delete</span>
+</button>
+<button class="w-full flex items-center justify-between p-4 bg-surface-container-lowest rounded-lg hover:bg-white transition-colors border border-transparent hover:border-primary/20">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">cookie</span>
+<span class="font-semibold text-sm text-left">Manage Cookie Preferences</span>
+</div>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</section>
+<!-- 3. Advanced Preferences -->
+<section class="bg-surface-container rounded-xl p-8 border border-surface-container-highest">
+<h2 class="text-xl font-bold mb-8 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">manufacturing</span>
+                    Advanced Preferences
+                </h2>
+<div class="space-y-6">
+<div class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-lg">
+<div class="flex flex-col">
+<span class="font-semibold">Automatic Renewals</span>
+<span class="text-xs text-on-surface-variant">Renew eligible books 2 days before due</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-lg">
+<span class="font-semibold">Borrowing Duration</span>
+<select class="bg-transparent border-none text-sm font-semibold text-primary focus:ring-0 cursor-pointer">
+<option>14 Days</option>
+<option>21 Days</option>
+<option>30 Days</option>
+</select>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<span class="font-semibold">Recommendation Sensitivity</span>
+<span class="text-xs font-bold text-primary">Balanced</span>
+</div>
+<input class="w-full h-2 bg-surface-container-high rounded-lg appearance-none cursor-pointer accent-primary" max="100" min="0" type="range" value="50"/>
+</div>
+</div>
+</section>
+<!-- Notifications -->
+<section class="bg-surface-container rounded-xl p-8 border border-surface-container-highest">
+<h2 class="text-xl font-bold mb-8 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">notifications</span>
+                    Notifications
+                </h2>
+<div class="space-y-6">
+<div class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-lg">
+<div class="flex flex-col">
+<span class="font-semibold">Email Alerts</span>
+<span class="text-xs text-on-surface-variant">Due dates and renewals</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-lg">
+<div class="flex flex-col">
+<span class="font-semibold">Push Notifications</span>
+<span class="text-xs text-on-surface-variant">Waitlist availability alerts</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</section>
+<!-- Appearance -->
+<section class="bg-surface-container rounded-xl p-8 border border-surface-container-highest">
+<h2 class="text-xl font-bold mb-8 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">palette</span>
+                    Appearance
+                </h2>
+<div class="space-y-6">
+<div class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-lg">
+<span class="font-semibold">Visual Mode</span>
+<div class="flex bg-surface-container p-1 rounded-full">
+  <button onclick="setTheme('light')" 
+    class="px-4 py-1.5 rounded-full text-xs font-bold bg-white text-primary shadow-sm flex items-center gap-1">
+    <span class="material-symbols-outlined text-sm">light_mode</span> Light
+  </button>
+
+  <button onclick="setTheme('dark')" 
+    class="px-4 py-1.5 rounded-full text-xs font-bold text-on-surface-variant flex items-center gap-1 hover:text-on-surface transition-colors">
+    <span class="material-symbols-outlined text-sm">dark_mode</span> Dark
+  </button>
+</div>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-lg">
+<span class="font-semibold">Language</span>
+<select class="bg-transparent border-none text-sm font-semibold text-primary focus:ring-0 cursor-pointer">
+<option>English (US)</option>
+<option>Spanish</option>
+<option>French</option>
+<option>German</option>
+</select>
+</div>
+</div>
+</section>
+<!-- Security & Access -->
+<section class="bg-surface-container rounded-xl p-8 border border-surface-container-highest lg:col-span-2">
+<h2 class="text-xl font-bold mb-8 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">security</span>
+                    Security &amp; Access
+                </h2>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<div class="space-y-4">
+<h3 class="font-bold text-sm text-on-surface-variant uppercase tracking-widest">Authentication</h3>
+<div class="p-6 bg-surface-container-lowest rounded-xl border border-primary/10 shadow-sm">
+<div class="flex items-start justify-between mb-4">
+<div>
+<h4 class="font-bold mb-1">Two-factor Authentication</h4>
+<p class="text-sm text-on-surface-variant">Add an extra layer of security to your account.</p>
+</div>
+<button class="text-primary font-bold text-sm hover:underline">Enable</button>
+</div>
+<div class="bg-slate-50 p-3 rounded-lg flex items-center gap-3">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">warning</span>
+<span class="text-xs font-medium">Not enabled. Your account is less secure.</span>
+</div>
+</div>
+<button class="flex items-center justify-center gap-2 border border-outline-variant text-primary font-semibold px-6 py-3 rounded-lg hover:bg-white transition-colors w-fit">
+<span class="material-symbols-outlined text-lg">lock_reset</span>
+                            Change Password
+                        </button>
+</div>
+<div class="space-y-4">
+<h3 class="font-bold text-sm text-on-surface-variant uppercase tracking-widest">Active Sessions</h3>
+<div class="space-y-3">
+<div class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-lg border border-primary/5">
+<div class="flex items-center gap-4">
+<div class="p-2 bg-indigo-50 text-indigo-700 rounded-lg">
+<span class="material-symbols-outlined">laptop_mac</span>
+</div>
+<div>
+<p class="font-semibold text-sm">MacBook Pro - San Francisco</p>
+<p class="text-xs text-on-surface-variant">Current Session • Active now</p>
+</div>
+</div>
+<span class="text-xs font-bold text-primary">PRIMARY</span>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-lg">
+<div class="flex items-center gap-4 opacity-70">
+<div class="p-2 bg-slate-100 text-slate-600 rounded-lg">
+<span class="material-symbols-outlined">smartphone</span>
+</div>
+<div>
+<p class="font-semibold text-sm">iPhone 15 - Mobile App</p>
+<p class="text-xs text-on-surface-variant">Logged in: 2 days ago</p>
+</div>
+</div>
+<button class="text-xs font-bold text-error hover:underline">Revoke</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Sticky Bottom Action Bar -->
+<footer class="mt-16 flex items-center justify-between p-6 bg-surface/80 backdrop-blur-xl border-t border-outline-variant/10 sticky bottom-0 z-40">
+<p class="text-sm text-on-surface-variant italic">Last saved: Today at 09:42 AM</p>
+<div class="flex gap-4">
+<button class="px-6 py-3 rounded-lg font-bold text-on-surface-variant hover:bg-surface-container-highest transition-colors">Discard</button>
+<button class="bg-gradient-to-r from-primary to-primary-container text-on-primary px-10 py-3 rounded-lg font-bold shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all">
+                    Save Changes
+                </button>
+</div>
+</footer>
+</div>
+
+
+</main>
+
+
+<!-- 🔥 Support FAB -->
+<button id="chatFab"
+  onclick="toggleChat()"
+  class="fixed bottom-6 right-6 bg-orange-500 text-white p-4 rounded-full shadow-lg z-50 hover:scale-105">
+  💬
+</button>
+
+<!-- 🔥 Chat Panel -->
+<div id="chatPanel"
+  class="hidden fixed bottom-20 right-6 w-80 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl flex flex-col overflow-hidden z-50">
+
+  <!-- Header -->
+  <div class="bg-orange-500 text-white px-4 py-3 flex justify-between items-center">
+    <div class="flex items-center gap-2">
+      <span class="material-symbols-outlined">smart_toy</span>
+      <span class="font-semibold">ScanNexus AI</span>
+    </div>
+    <button onclick="toggleChat()">✕</button>
+  </div>
+
+  <!-- Messages -->
+  <div id="chatMessages"
+       class="p-4 space-y-3 h-64 overflow-y-auto text-sm">
+
+    <!-- Default bot message -->
+    <div class="bg-orange-100 text-orange-800 px-3 py-2 rounded-lg w-fit">
+      👋 Hi! Welcome to ScanNexus AI. How can I help you?
+    </div>
+
+  </div>
+
+  <!-- Input -->
+  <div class="flex border-t dark:border-slate-700">
+    <input id="chatInput"
+           type="text"
+           placeholder="Type a message..."
+           class="flex-1 px-3 py-2 text-sm outline-none bg-transparent"/>
+
+    <button onclick="sendMessage()" class="px-3 text-orange-500">
+      <span class="material-symbols-outlined">send</span>
+    </button>
+  </div>
+
+</div>
+
+
+
+
+<script>
+
+    const slides = [
+        {
+            image: "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQrEFNBKlEyy7LL2GQndCFKpf1JwEYrSiIN6cr_5wC6p_p3pNsWc8zY9RlQ56APIoxUvfoBWk1SsQnZeU0GWG0DNemGHa-_FMMxOErjuQJ3JmtWv4upcBFQ-SE",
+            title: "Harry Potter Box Set - The Complete Collection",
+            description: "All seven books in a beautifully designed slipcase from Bloomsbury Children's Books. Covers the journey of Harry, Ron, and Hermione at Hogwarts."
+        },
+        {
+            image: "https://m.media-amazon.com/images/I/71S5sf3SzOL.jpg",
+            title: "Greatest Works of Jane Austen (Deluxe Hardbound Edition)",
+            description: "A 5-book set featuring Pride and Prejudice, Emma, Sense and Sensibility, Mansfield Park, and Persuasion. These novels are known for their wit, social commentary, and romantic entanglements."
+        },
+        {
+            image: "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSIHY0_vTYXCV8_mh5j72NV8jK__ULnAM2DEdPI7-Di7MrW-9kLRo5AU4P0PAD-ZyKa_88WYmf_xunvsrPmtQeyJ_0WqNu7qDC6B6NM8n9emRuxFS5L21ER",
+            title: "The 20th Century Children's Book Treasury",
+            description: "A hardcover anthology featuring classic and contemporary children’s picture books such as Madeline, Curious George, and Where the Wild Things Are."
+        },
+        {
+            image: "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcS1wwT-ftJDosBD_Mxvp4e6KXcILnewNS9xpCjNiHRHvmgxe36j0zuPdSv6oNQcVA9CFjm6vbw0pOy97PkNiurCy47BZQWHaemYL0PvtXwEwPz3LFCa1eft",
+            title: "National Geographic Kids Almanac 2026",
+            description: "Packed with high-quality photos, facts, and activities about animals, nature, and science, tailored for young readers."
+        }
+    ];
+
+    let currentIndex = 0;
+
+    const updateCarousel = () => {
+        const slide = slides[currentIndex];
+        document.getElementById('hero-image').src = slide.image;
+        document.getElementById('hero-title').textContent = slide.title;
+        document.getElementById('hero-description').textContent = slide.description;
+
+        // Update dots
+        const dots = document.getElementById('hero-dots').children;
+        for (let i = 0; i < dots.length; i++) {
+            if (i === currentIndex) {
+                dots[i].className = 'w-8 h-1.5 rounded-full bg-orange-500 transition-all duration-300';
+            } else {
+                dots[i].className = 'w-1.5 h-1.5 rounded-full bg-white/40 transition-all duration-300';
+            }
+        }
+    };
+
+    document.getElementById('hero-prev').addEventListener('click', () => {
+        currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+        updateCarousel();
+    });
+
+    document.getElementById('hero-next').addEventListener('click', () => {
+        currentIndex = (currentIndex + 1) % slides.length;
+        updateCarousel();
+    });
+
+
+    function toggleProfileMenu() {
+  const menu = document.getElementById("profileDropdown");
+  menu.classList.toggle("hidden");
+}
+
+// Close when clicking outside
+window.addEventListener("click", function(e) {
+  const profile = document.querySelector("[onclick='toggleProfileMenu()']");
+  const menu = document.getElementById("profileDropdown");
+
+  if (!profile.contains(e.target) && !menu.contains(e.target)) {
+    menu.classList.add("hidden");
+  }
+});
+
+
+
+function toggleNotificationMenu() {
+  const menu = document.getElementById("notificationDropdown");
+  menu.classList.toggle("hidden");
+}
+
+// Close when clicking outside
+window.addEventListener("click", function(e) {
+  const button = document.querySelector("[onclick='toggleNotificationMenu()']");
+  const menu = document.getElementById("notificationDropdown");
+
+  if (!button.contains(e.target) && !menu.contains(e.target)) {
+    menu.classList.add("hidden");
+  }
+});
+
+
+
+// Toggle filter menu
+function toggleFilterMenu() {
+  const menu = document.getElementById("filterDropdown");
+  menu.classList.toggle("hidden");
+}
+
+// Close when clicking outside
+window.addEventListener("click", function(e) {
+  const button = document.querySelector("[onclick='toggleFilterMenu()']");
+  const menu = document.getElementById("filterDropdown");
+
+  if (!button.contains(e.target) && !menu.contains(e.target)) {
+    menu.classList.add("hidden");
+  }
+});
+
+// Apply filters (basic logic)
+function applyFilters() {
+  const search = document.getElementById("searchInput").value.toLowerCase();
+  const genre = document.getElementById("filterGenre").value;
+  const status = document.getElementById("filterStatus").value;
+  const year = document.getElementById("filterYear").value;
+
+  console.log("Search:", search);
+  console.log("Genre:", genre);
+  console.log("Status:", status);
+  console.log("Year:", year);
+
+  alert("Filters applied! (Connect to your backend or book list)");
+}
+
+
+
+function toggleChat() {
+  const chat = document.getElementById("chatBox");
+  chat.classList.toggle("hidden");
+}
+
+// Send message
+function sendMessage() {
+  const input = document.getElementById("chatInput");
+  const message = input.value.trim();
+  if (!message) return;
+
+  const chatMessages = document.getElementById("chatMessages");
+
+  // User message
+  const userMsg = document.createElement("div");
+  userMsg.className = "bg-orange-500 text-white px-3 py-2 rounded-lg w-fit ml-auto";
+  userMsg.textContent = message;
+  chatMessages.appendChild(userMsg);
+
+  input.value = "";
+
+  // Auto reply (basic bot)
+  setTimeout(() => {
+    const botMsg = document.createElement("div");
+    botMsg.className = "bg-orange-100 text-orange-800 px-3 py-2 rounded-lg w-fit";
+
+    if (message.toLowerCase().includes("book")) {
+      botMsg.textContent = "📚 You can search books using the catalog section.";
+    } else if (message.toLowerCase().includes("fine")) {
+      botMsg.textContent = "💰 You can check fines in your profile dashboard.";
+    } else if (message.toLowerCase().includes("login")) {
+      botMsg.textContent = "🔐 Try resetting your password or contact admin.";
+    } else {
+      botMsg.textContent = "🤖 Thanks! Our support team will assist you shortly.";
+    }
+
+    chatMessages.appendChild(botMsg);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }, 800);
+}
+
+
+
+function confirmLogout() {
+  const confirmAction = confirm("Are you sure you want to logout?");
+
+  if (confirmAction) {
+    // Optional: clear session/localStorage
+    localStorage.clear();
+    sessionStorage.clear();
+
+    // Redirect to login page
+    window.location.href = "login.html";
+  }
+}
+
+
+
+
+
+function showPage(page) {
+
+  // Hide all pages
+  document.querySelectorAll(".page").forEach(p => p.classList.add("hidden"));
+
+  // Show selected page
+  document.getElementById("page-" + page).classList.remove("hidden");
+
+  // Reset all buttons
+  document.querySelectorAll(".nav-btn").forEach(btn => {
+    btn.classList.remove(
+      "bg-orange-100",
+      "text-orange-600",
+      "dark:bg-orange-900/30",
+      "dark:text-orange-300",
+      "font-bold"
+    );
+  });
+
+  // Activate selected button
+  const activeBtn = document.getElementById("btn-" + page);
+
+  activeBtn.classList.add(
+    "bg-orange-100",
+    "text-orange-600",
+    "dark:bg-orange-900/30",
+    "dark:text-orange-300",
+    "font-bold"
+  );
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  showPage("home");
+});
+
+
+
+
+let html5QrCode;
+
+function startQRScanner() {
+  const reader = document.getElementById("qr-reader");
+  const resultBox = document.getElementById("qr-result");
+
+  reader.classList.remove("hidden");
+
+  html5QrCode = new Html5Qrcode("qr-reader");
+
+  Html5Qrcode.getCameras().then(devices => {
+    if (devices.length) {
+      html5QrCode.start(
+        devices[0].id,
+        {
+          fps: 10,
+          qrbox: 250
+        },
+        (decodedText) => {
+          // ✅ QR detected
+          resultBox.innerHTML = "📚 Scanned: " + decodedText;
+
+          // Stop scanner after scan
+          html5QrCode.stop();
+        },
+        (errorMessage) => {
+          // ignore scanning errors
+        }
+      );
+    }
+  }).catch(err => {
+    alert("Camera access denied!");
+  });
+}
+
+
+
+
+
+
+function sortByPriority() {
+  const container = document.getElementById("booksContainer");
+  const cards = Array.from(container.children);
+
+  // Example: sort by text like "3rd", "1st"
+  cards.sort((a, b) => {
+    const aText = a.innerText.match(/\d+/);
+    const bText = b.innerText.match(/\d+/);
+
+    const aNum = aText ? parseInt(aText[0]) : 999;
+    const bNum = bText ? parseInt(bText[0]) : 999;
+
+    return aNum - bNum;
+  });
+
+  container.innerHTML = "";
+  cards.forEach(card => container.appendChild(card));
+}
+
+
+
+
+
+function toggleMenu(button) {
+  // close all menus first
+  document.querySelectorAll(".dropdown-menu").forEach(menu => {
+    menu.classList.add("hidden");
+  });
+
+  // open clicked one
+  const menu = button.nextElementSibling;
+  menu.classList.toggle("hidden");
+}
+
+// close when clicking outside
+document.addEventListener("click", function(e) {
+  if (!e.target.closest(".menu-container")) {
+    document.querySelectorAll(".dropdown-menu").forEach(menu => {
+      menu.classList.add("hidden");
+    });
+  }
+});
+
+
+
+
+function handleAction(button, type) {
+  const card = button.closest(".card"); // parent card
+
+  // reset all buttons inside THIS card
+  card.querySelectorAll(".action-btn").forEach(btn => {
+    btn.classList.remove("bg-orange-500", "text-white");
+    btn.classList.add("bg-slate-100", "text-black");
+  });
+
+  // activate clicked button
+  button.classList.remove("bg-slate-100", "text-black");
+  button.classList.add("bg-orange-500", "text-white");
+
+  // optional action logic
+  console.log(type + " clicked");
+}
+
+
+
+
+
+
+function exportReceipt(element) {
+  const card = element.closest(".card");
+
+  const title = card.dataset.title || "Unknown Book";
+  const author = card.dataset.author || "Unknown Author";
+  const date = card.dataset.date || "N/A";
+
+  const receipt = `
+===============================
+        SCANNEXUS RECEIPT
+===============================
+
+📚 Book Details
+-------------------------------
+Title   : ${title}
+Author  : ${author}
+
+📅 Issue Information
+-------------------------------
+Issued On : ${date}
+Status    : Issued
+
+👤 User Details
+-------------------------------
+Name      : Arjun
+Library   : ScanNexus
+
+-------------------------------
+Thank you for using ScanNexus!
+Please return the book on time.
+===============================
+`;
+
+  const blob = new Blob([receipt], { type: "text/plain" });
+  const link = document.createElement("a");
+
+  link.href = URL.createObjectURL(blob);
+  link.download = `${title}_receipt.txt`;
+
+  link.click();
+}
+
+
+
+
+
+
+function renewBook(button) {
+  const card = button.closest(".card");
+
+  // get current due date
+  let dueDate = new Date(card.dataset.due);
+
+  // add 7 days
+  dueDate.setDate(dueDate.getDate() + 7);
+
+  // update dataset
+  card.dataset.due = dueDate.toISOString().split("T")[0];
+
+  // UI feedback
+  button.classList.remove("bg-slate-100", "text-black");
+  button.classList.add("bg-orange-500", "text-white");
+
+  // show updated date (optional)
+  alert("Book renewed!\nNew Due Date: " + card.dataset.due);
+
+  // optional: reset after 2 sec
+  setTimeout(() => {
+    button.classList.remove("bg-orange-500", "text-white");
+    button.classList.add("bg-slate-100", "text-black");
+  }, 1000);
+}
+
+
+
+
+function renewBook(button) {
+  const card = button.closest(".card");
+
+  const dueDateEl = card.querySelector(".due-date");
+  const daysLeftEl = card.querySelector(".days-left");
+
+  // 🔹 Get current due date text (e.g., Oct 30, 2023)
+  let currentDate = new Date(dueDateEl.innerText);
+
+  // 🔹 Add 7 days
+  currentDate.setDate(currentDate.getDate() + 7);
+
+  // 🔹 Format new date
+  const options = { year: 'numeric', month: 'short', day: 'numeric' };
+  const newDateFormatted = currentDate.toLocaleDateString('en-US', options);
+
+  // 🔹 Update UI
+  dueDateEl.innerText = newDateFormatted;
+
+  // 🔹 Extract current days left (number)
+  let days = parseInt(daysLeftEl.innerText);
+  days += 7;
+
+  daysLeftEl.innerText = days + " Days Left";
+
+  // 🎨 Button feedback
+  button.classList.remove("bg-slate-100");
+  button.classList.add("bg-orange-500", "text-white");
+
+  // ✅ Optional confirmation
+  alert("Book renewed for 7 more days!");
+
+  // reset button after 2 sec
+  setTimeout(() => {
+    button.classList.remove("bg-orange-500", "text-white");
+    button.classList.add("bg-slate-100");
+  }, 2000);
+}
+
+
+
+
+
+
+function showPolicy() {
+  const box = document.getElementById("policyBox");
+
+  // show policy if hidden
+  box.classList.remove("hidden");
+
+  // smooth scroll to it
+  box.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
+
+
+
+
+function setTheme(mode) {
+  const html = document.documentElement;
+
+  if (mode === "dark") {
+    html.classList.add("dark");
+    localStorage.setItem("theme", "dark");
+  } else {
+    html.classList.remove("dark");
+    localStorage.setItem("theme", "light");
+  }
+}
+
+// Load saved theme on refresh
+window.addEventListener("DOMContentLoaded", () => {
+  const savedTheme = localStorage.getItem("theme");
+
+  if (savedTheme === "dark") {
+    document.documentElement.classList.add("dark");
+  }
+});
+
+
+
+
+
+
+
+
+// 🔁 Toggle panel
+
+function toggleChat() {
+  document.getElementById("chatPanel")
+    .classList.toggle("hidden");
+}
+
+function appendMessage(sender, text) {
+  const box = document.getElementById("chatMessages");
+
+  const div = document.createElement("div");
+
+  if (sender === "You") {
+    div.className = "bg-blue-100 text-blue-800 px-3 py-2 rounded-lg w-fit ml-auto";
+  } else {
+    div.className = "bg-orange-100 text-orange-800 px-3 py-2 rounded-lg w-fit";
+  }
+
+  div.innerHTML = `<b>${sender}:</b> ${text}`;
+  box.appendChild(div);
+
+  box.scrollTop = box.scrollHeight;
+}
+
+async function sendMessage() {
+  const input = document.getElementById("chatInput");
+  const message = input.value;
+
+  if (!message) return;
+
+  appendMessage("You", message);
+  input.value = "";
+
+  try {
+    const res = await fetch("http://127.0.0.1:8000/chat", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ query: message })
+    });
+
+    const data = await res.json();
+
+    appendMessage("AI", data.answer);
+
+  } catch (err) {
+    console.error(err);
+    appendMessage("AI", "⚠️ Error connecting to backend");
+  }
+}
+
+
+
+ 
+
+
+
+
+</script>
+<script src="https://unpkg.com/html5-qrcode"></script>
+
+</body></html>

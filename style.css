@@ -1,0 +1,576 @@
+@import url("https://fonts.googleapis.com/css2?family=Michroma&display=swap");
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Michroma", sans-serif;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* 
+.container {
+  background-color: black;
+  color: #fff;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+  */
+
+/*
+.loading-page {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-image: url('library.jpg');
+  background-size: cover;
+  
+  // Stacking filters for the "Warm" look 
+  filter: sepia(30%) brightness(60%) contrast(110%);
+  
+  // Ensures the background stays behind your logo 
+  width: 100%;
+  height: 100vh;
+
+
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  align-items: center; 
+  justify-content: center;  
+  color: #191654;
+}
+*/
+
+.loading-page {
+  position: relative; /* Changed from absolute to relative for the pseudo-element */
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  align-items: center; 
+  justify-content: center;  
+  overflow: hidden;
+}
+
+/* Background Layer: This fixes the filter issue */
+.loading-page::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('library.jpg');
+  background-size: cover;
+  background-position: center;
+  filter: sepia(30%) brightness(60%) contrast(110%);
+  z-index: -1; /* Puts the background behind the text/logo */
+}
+
+#svg {
+  height: 150px;
+  width: 150px;
+  stroke: #ffffff;
+  fill-opacity: 0;
+  stroke-width: 3px;
+  stroke-dasharray: 4500;
+  animation: draw 8s ease;
+}
+
+@keyframes draw {
+  0% {
+    stroke-dashoffset: 4500;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+/*
+.name-container {
+  height: 30px;
+  overflow: hidden;
+}
+  */
+
+.logo-name {
+  color: #ffffff;
+  font-size: 40px;
+  letter-spacing: 12px;
+  text-transform: uppercase; 
+  margin-left: 20px;
+  font-weight: bolder;
+  
+}
+
+/* 
+body {
+  opacity: 1;
+  transition: opacity 1s ease-in-out;
+}
+
+body.fade-out {
+  opacity: 0;
+}
+*/
+
+/* register page */
+:root {
+    --primary-orange: #ff8c00;
+    --glass-bg: rgba(255, 255, 255, 0.15);
+    --input-bg: rgba(160, 160, 160, 0.8);
+    --text-color: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+    body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden; /* Prevents scrollbars */
+}
+
+.background-container {
+    /* Pin to all four corners */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    
+    /* Background Image Magic */
+    background: 
+                url('Gemini_Generated_Image_e49yase49yase49y.png');
+    
+    background-size: cover;      /* Scales image to fill every pixel */
+    background-position: center; /* Keeps the center of the library in view */
+    background-repeat: no-repeat;
+    
+    /* Center the Register Card */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Glassmorphism Card */
+.register-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: 40px;
+    width: 100%;
+    max-width: 450px;
+    text-align: center;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    animation: slideUp 0.8s ease-out;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.logo-box {
+    background: #ff8c00;/* Change from var(--primary-orange) to transparent */
+    width: 60px;             /* You might want to make it slightly larger for images */
+    height: 60px;
+    border-radius: 12px;
+    margin: 0 auto 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+
+.logo-section h2 {
+    color: var(--primary-orange);
+    font-size: 14px;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+.logo-section h1 {
+    color: var(--primary-orange);
+    font-size: 28px;
+    margin-bottom: 30px;
+}
+
+/* Form Styling */
+.input-group {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    color: var(--primary-orange);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-wrapper i:first-child {
+    position: absolute;
+    left: 15px;
+    color: #555;
+}
+
+.input-wrapper input {
+    width: 100%;
+    padding: 15px 15px 15px 45px;
+    border: none;
+    border-radius: 10px;
+    background: var(--input-bg);
+    color: #333;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.input-wrapper input::placeholder {
+    color: #666;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 15px;
+    cursor: pointer;
+    color: #555;
+}
+
+/* Button */
+.register-btn {
+    width: 100%;
+    padding: 15px;
+    background: var(--primary-orange);
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: transform 0.2s, background 0.3s;
+}
+
+.register-btn:hover {
+    background: #e67e00;
+    transform: scale(1.02);
+}
+
+.login-footer {
+    margin-top: 20px;
+    color: #4B2C08;
+    font-size: 13px;
+}
+
+.login-footer a {
+    color: #FF0000;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+
+
+
+/* login page  */
+
+:root {
+    --primary-orange: #ff8c00;
+    --glass-bg: rgba(255, 255, 255, 0.15);
+    --input-bg: rgba(160, 160, 160, 0.8);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.background-container {
+    width: 100vw;
+    height: 100vh;
+    background: 
+                url('Gemini_Generated_Image_e49yase49yase49y.png');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: 40px;
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    animation: fadeInScale 0.6s ease-out;
+}
+
+@keyframes fadeInScale {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.logo-box {
+    background: var(--primary-orange);
+    width: 50px;
+    height: 50px;
+    margin: 0 auto 10px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 24px;
+}
+
+.logo-section h2 {
+    color: var(--primary-orange);
+    font-size: 14px;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+.logo-section h1 {
+    color: var(--primary-orange);
+    font-size: 28px;
+    margin-bottom: 30px;
+}
+
+.input-group {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    color: var(--primary-orange);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-wrapper i:first-child {
+    position: absolute;
+    left: 15px;
+    color: #444;
+}
+
+.input-wrapper input {
+    width: 100%;
+    padding: 15px 45px;
+    border: none;
+    border-radius: 10px;
+    background: var(--input-bg);
+    color: #222;
+    font-size: 15px;
+    outline: none;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 15px;
+    cursor: pointer;
+    color: #444;
+}
+
+.forgot-pass {
+    text-align: right;
+    margin-bottom: 20px;
+}
+
+.forgot-pass a {
+    color: black;
+    font-size: 12px;
+    text-decoration: none;
+    opacity: 0.8;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 15px;
+    background: var(--primary-orange);
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    background: #e67e00;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 140, 0, 0.4);
+}
+
+.auth-footer {
+    margin-top: 25px;
+    color: #4B2C08;
+    font-size: 13px;
+}
+
+.auth-footer a {
+    color: #FF0000;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+
+/* forget password page */
+
+/* Add this to your existing style.css */
+
+.subtitle {
+    color: #e67e00;
+    font-size: 13px;
+    opacity: 0.8;
+    margin-bottom: 25px;
+    line-height: 1.5;
+    padding: 0 10px;
+}
+
+/* Generic class for all auth cards to keep code dry */
+.auth-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: 40px;
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    animation: fadeInScale 0.6s ease-out;
+}
+
+.auth-btn {
+    width: 100%;
+    padding: 15px;
+    background: var(--primary-orange);
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.auth-btn:hover {
+    background: #e67e00;
+    transform: translateY(-2px);
+}
+
+
+/* home.html */
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-header {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .text-shadow-editorial {
+            text-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        html, body {
+  height: auto;
+  overflow-y: auto;
+}
+
+
+
+/* DARK MODE - Neon Orange Theme */
+.dark {
+  background-color: #0a0a0a;
+}
+
+.dark body {
+  background-color: #0a0a0a;
+  color: #ffffff;
+}
+
+/* Neon Orange Glow */
+.dark .text-orange-500 {
+  color: #ff7a00;
+  text-shadow: 0 0 8px rgba(255, 122, 0, 0.8);
+}
+
+.dark .bg-orange-500 {
+  background-color: #ff7a00;
+  box-shadow: 0 0 15px rgba(255, 122, 0, 0.7);
+}
+
+/* Cards */
+.dark .bg-surface,
+.dark .bg-white {
+  background-color: #111111 !important;
+}
+
+/* Borders */
+.dark .border {
+  border-color: rgba(255, 122, 0, 0.2);
+}
+
+/* Hover Neon Effect */
+.dark button:hover {
+  box-shadow: 0 0 12px rgba(255, 122, 0, 0.9);
+}
